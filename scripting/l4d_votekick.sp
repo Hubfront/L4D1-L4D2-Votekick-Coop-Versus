@@ -1,4 +1,4 @@
-#define PLUGIN_VERSION "5.1"
+#define PLUGIN_VERSION "5.3"
 
 #pragma newdecls required
 #pragma semicolon 1
@@ -408,10 +408,8 @@ public void OnPluginStart()
 	RegConsoleCmd("sm_vk", 			Command_Votekick,	"Show menu to select player to vote for kick/unkick");
 	
 	RegConsoleCmd("sm_veto", 		Command_Veto, 		"Allow admin to veto current vote.");
-//	RegConsoleCmd("veto",	 		Command_Veto, 		"Allow admin to veto current vote.");
 	RegConsoleCmd("sm_votepass", 	Command_Votepass, 	"Allow admin to bypass current vote.");
 	RegConsoleCmd("sm_pass", 		Command_Votepass, 	"Allow admin to bypass current vote.");
-//	RegConsoleCmd("pass",	 		Command_Votepass, 	"Allow admin to bypass current vote.");
 
 	hMapSteam = new StringMap();
 	hMapPlayerName = new StringMap();
