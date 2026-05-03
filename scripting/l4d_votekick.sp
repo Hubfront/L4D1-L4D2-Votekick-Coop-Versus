@@ -77,6 +77,7 @@ public Plugin myinfo =
 	 - English
 	 - French
 	 - German
+	 - Polish
 	 - Russian
 	 - Spanish
 	 - Ukrainian
@@ -226,13 +227,17 @@ public Plugin myinfo =
 	 CVARS defaults changed. Reason: more information about voting for the opposing team (Versus)
 	   * sm_votekick_otherteam_info_level to "2" (previously "1")
 
-	5.2 omitted
+	5.2 omitted (withdrawn due to a critical error)
 
  	5.3 (pre)
+ 	 Language files:
+	 - added Polish translation
+	 CVARS defaults changed (reverted):
+	   * sm_votekick_otherteam_info_level back to "1" (previously "2")
 	 Bugfixes:
-	 - A bug was fixed that allowed a self-kick even though the ConVar "sm_votekick_show_self" was set to "0".
-
-
+	 - Fixed a bug that allowed a self-kick even though the ConVar "sm_votekick_show_self" was set to "0".
+	 - Fixed a bug that, in rare cases, caused the subsequent Kickclient command to trigger a "Client Index 0" error.
+	 
 	Please note: for completeness, the following changelog has been copied from Dragokas' plugin "[L4D] Votekick (no black screen)", version 3.5.
 
 	"Plugin is initially based on the work of D1maxa.
@@ -403,8 +408,10 @@ public void OnPluginStart()
 	RegConsoleCmd("sm_vk", 			Command_Votekick,	"Show menu to select player to vote for kick/unkick");
 	
 	RegConsoleCmd("sm_veto", 		Command_Veto, 		"Allow admin to veto current vote.");
+//	RegConsoleCmd("veto",	 		Command_Veto, 		"Allow admin to veto current vote.");
 	RegConsoleCmd("sm_votepass", 	Command_Votepass, 	"Allow admin to bypass current vote.");
 	RegConsoleCmd("sm_pass", 		Command_Votepass, 	"Allow admin to bypass current vote.");
+//	RegConsoleCmd("pass",	 		Command_Votepass, 	"Allow admin to bypass current vote.");
 
 	hMapSteam = new StringMap();
 	hMapPlayerName = new StringMap();
@@ -1557,14 +1564,17 @@ public Action TimerKickClient( Handle timer )
 	int iTarget = GetClientOfUserId(g_iKickUserId);
 	char sReasonEng[32];
 	
-	if ( g_bCvarShowKickReason )
+	if ( iTarget && IsClientInGame(iTarget) )
 	{
-		GetReason(sReasonEng, sizeof(sReasonEng));
-		KickClient(iTarget, "%t: %t", "kick_for", sReasonEng);
-	}
-	else
-	{
-		KickClient(iTarget, "%t", "kick_reason"); // You have been kicked from session
+		if ( g_bCvarShowKickReason )
+		{
+			GetReason(sReasonEng, sizeof(sReasonEng));
+			KickClient(iTarget, "%t: %t", "kick_for", sReasonEng);
+		}
+		else
+		{
+			KickClient(iTarget, "%t", "kick_reason"); // You have been kicked from session
+		}
 	}
 	return Plugin_Stop;
 }

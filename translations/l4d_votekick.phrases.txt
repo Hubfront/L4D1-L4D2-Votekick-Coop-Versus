@@ -39,7 +39,7 @@
 	}
 	"other_vote"
 	{
-		"en"		"{orange}Anther vote is not over yet!"
+		"en"		"{orange}Another vote is not over yet!"
 	}
 	"vote_started_announce"
 	{
