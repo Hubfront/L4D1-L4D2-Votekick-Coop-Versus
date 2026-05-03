@@ -229,7 +229,7 @@ public Plugin myinfo =
 
 	5.2 omitted (withdrawn due to a critical error)
 
- 	5.3 (pre)
+ 	5.3 (03-May-2026)
  	 Language files:
 	 - added Polish translation
 	 CVARS defaults changed (reverted):
