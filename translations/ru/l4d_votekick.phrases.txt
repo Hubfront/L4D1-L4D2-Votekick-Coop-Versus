@@ -14,7 +14,6 @@
 	}
 	"not_enough_players"
 	{
-		"#format"	"{1:i}"
 		"ru"		"{orange}Слишком мало игроков для голосования. {cyan}Нужно минимум: {1}"
 	}
 	"not_in_game"
@@ -43,17 +42,15 @@
 	}
 	"vote_started_announce"
 	{
-		"#format"	"{1:s}"
 		"ru"		"Кикнуть игрока: {1} ?"
 	}
 	"vote_started_announce_unkick"
 	{
-		"#format"	"{1:s}"
 		"ru"		"Снять кик с игрока: {1} ?"
 	}
 	"vote_started"
 	{
-		"ru"		"{cyan}%N {white}начал голосование за кик: {cyan}%s\n"
+		"ru"		"{cyan}%N {white}начал голосование за кик: {cyan}%s{white}\n"
 	}
 	"vote_started_anonymous_initiator"
 	{
@@ -61,11 +58,11 @@
 	}
 	"vote_started_otherteam"
 	{
-		"ru"		"Команда противника начала голосование по вопросу исключения члена команды."
+		"ru"		"Команда противника начала голосование по вопросу исключения члена команды.\n"
 	}
 	"vote_started_unkick"
 	{
-		"ru"		"{cyan}%N {orange}начал голосование за снятие кика с: {cyan}%s"
+		"ru"		"{cyan}%N {white}начал голосование за снятие кика с: {cyan}%s"
 	}
 	"Yes"
 	{
@@ -101,17 +98,14 @@
 	}
 	"vote_success"
 	{
-		"#format"	"{1:s}"
 		"ru"		"{cyan}{1} {white}был кикнут"
 	}
 	"vote_success_otherteam"
 	{
-		"#format"	"{1:s}"
 		"ru"		"Другая команда выгнала {1} путем голосования."
 	}
 	"vote_success_unkick"
 	{
-		"#format"	"{1:s}"
 		"ru"		"{cyan}{1} {orange}- кик был снят"
 	}
 	"kick_reason"
@@ -161,7 +155,7 @@
 	"AFK"
 	{
 		"ru"		"AFK"
-	}	
+	}
 	"Other"
 	{
 		"ru"		"Другое"

@@ -1,138 +1,111 @@
-Description:
+# [L4D1 & L4D2] Votekick (Co-op & Versus)
 
-    This plugin replaces the official L4D black screen kick vote by a translucent menu. It is a fork of the discontinued plugin “[L4D1 & L4D2] Votekick – no black screen (Coop & Versus)” from Dragokas.
+## Description
 
-    My motivation of the fork is mainly:
-    - fix bugs
-    - continue support
+This plugin replaces the official L4D black-screen kick vote with a translucent SourceMod menu. It is a maintained fork of the discontinued plugin *"[L4D1 & L4D2] Votekick – no black screen (Coop & Versus)"* by Dragokas.
 
-Features:
+My motivation for the fork is mainly: fixing bugs, closing exploits, and continuing support. Added functionalities are often associated with a new major version.
 
-    - *New* ability to control the amount of information given to the opposing team via the kickvote message (Versus gamemode)
-	- *New* ability to control whether the initiator of the kickvote is mentioned or not (all game modes)
-	- full support for both game modes: Co-op and Versus (L4D1 & L4D2)
-    - prevents a serious vote kick exploit in the official L4D1 kick vote: A kick from a successful vote has no effect if the kicked player leaves the game shortly before the vote ends. Some players exploit this to disrupt other players' gameplay.
-    - the kick vote is now kept as short as possible (version 4.5): the vote of the initiator of the vote and the vote of the player to be kicked who is not inactive are cast automatically (similar to the official L4D behavior).
-    - simple temporary bans: ability to exclude a list of users you may not want to connect for a given time period. Excluded users receive the message "STEAM UserID is banned."
-	 
-        * See the file: data/votekick_ban.txt (if not present, create it by setting cvar sm_votekick_use_banfile set to "1" in cfg-file)
-		
-    - translucent menu
-    - kick for 1 hour (adjustable) even if the player used a trick to quit from the game before the vote ends.
-    - un-kick (from the same menu)
-    - vote announcement
-    - no black screen
-    - flexible configuration of access rights
-    - kick reasons (with translation):
+## Features
 
-        * See the file: data/votekick_reason.txt
+- **Opposing Team Information Control (Versus):** Control how much information the opposing team receives about a kick vote via `sm_votekick_otherteam_info_level` (`0` = Everything, `1` = Little, `2` = Somewhat more).
+- **Anonymous Initiator Option:** Optionally hide the name of the player who initiated the kick vote across all game modes (`sm_votekick_initiator_anonymous`).
+- **Full Co-op & Versus Support (L4D1 & L4D2):** Supports standard Co-op, Versus, Team Versus, Scavenge, Realism Versus (`mutation12`), and competitive community mutations.
+- **Exploit Protection:**
+  - Blocks the official L4D1 disconnect exploit where leaving shortly before a vote finishes bypasses the kick/ban.
+  - Blocks cross-team votekicks in Versus (including direct `callvote Kick <userid>` console attempts) and restricts Versus vote initiation to active teams (Survivors / Infected).
+  - Kicks unauthenticated / offline-SteamID bypass attempts on connect.
+- **Fast Voting:** Both the vote initiator's *Yes* vote and an active target's *No* counter-vote are cast automatically (matching official L4D behavior). Inactive/AFK targets must vote manually; dead teammates always cast an automatic counter-vote.
+- **Simple File-Based Temporary Bans:** Optionally exclude players for a configurable duration via `data/votekick_ban.txt` (`sm_votekick_use_banfile 1`). Excluded players receive `"STEAM UserID ... is banned"`.
+- **Translucent Menu & Un-Kick:** Kick for 1 hour (adjustable) and un-kick suspended players from the same `!vk` menu (in Versus, only the logical team that kicked the player can un-kick them).
+- **Selectable Kick Reasons (Translated):** Optional reason selection menu configured via `data/votekick_reason.txt`.
+- **Comprehensive Logging:** Logs kick votes, un-kicks, vetoes, passes, denied attempts, SteamIDs, IPs, GeoIP country codes, and reasons to `logs/vote_kick.log`.
+- **Deny List & Auto-Name-Changer Integration:** Block specific SteamIDs or nicknames (with `*` wildcards) from starting votes via `data/votekick_vote_block.txt`, with automatic merging of `newnames.txt` / `newnames.ini` from Exle's *Auto-Name-Changer*.
 
-    - all actions are logged (who kick, whom kick, who tried to kick, ip/country/nick/SteamId, reason ...)
-    - ability to use deny list (by SteamId or nickname) to prevent specific users from starting the vote:
+## Files & Data Formats
 
-        * See the file: data/votekick_vote_block.txt
+- **Log file:** `addons/sourcemod/logs/vote_kick.log`
+- **Deny list:** `addons/sourcemod/data/votekick_vote_block.txt`
+  - Players listed here cannot start votes, and anyone can start a vote against them regardless of `sm_votekick_accessflag`.
+  - Supports Steam2 IDs (`STEAM_1:0:12345678`), exact nicknames, and `*` wildcard masks (e.g. `Player*`, `*Tag*`). Lines starting with `//` and blank lines are ignored.
+- **Kick reasons:** `addons/sourcemod/data/votekick_reason.txt`
+  - One translation phrase key per line. To add a custom reason, add the key to `data/votekick_reason.txt` and add matching translations to `translations/l4d_votekick.phrases.txt` (and optional language subfolders).
+- **Temporary ban list (optional):** `addons/sourcemod/data/votekick_ban.txt` *(created automatically when `sm_votekick_use_banfile` is set to `1`)*
+  - Format: `SteamID, Start (Unix timestamp or empty for current file time), Duration (minutes or d/h/m string such as 3d, 1d 12h, 1h 90m), Self note`
+  - Timestamp helper file: `addons/sourcemod/data/votekick_ban_lastwrite.txt`
 
-    - auto-add to deny list the users from the "newnames.txt" file in Auto-Name-Changer by Exle plugin.
+## Permissions & Rules
 
-Logfile location:
+- By default, **everyone** can start a vote (`sm_votekick_accessflag ""`). To restrict vote initiation (e.g. to the `k` StartVote flag), set `sm_votekick_accessflag "k"`.
+- By default, players with the `d` (Ban) admin flag (or an `sm_veto` command override in `admin_overrides.cfg`) can veto or force-pass an active vote.
+- Admins cannot target root admins (`z`), non-admins cannot target admins, and players with lower admin immunity cannot target players with higher immunity.
+- Everyone can start a vote against players listed in `data/votekick_vote_block.txt` regardless of `sm_votekick_accessflag`.
+- In Versus modes, only active team members (Survivors / Infected) can initiate votes, and players cannot target members of the opposing team.
 
-    - logs/vote_kick.log
+## Settings (ConVars)
 
-Data file:
+Auto-generated config file: `cfg/sourcemod/sm_votekick.cfg`
 
-    - data/votekick_vote_block.txt - list of users you may want to exclude from the right to vote
+| ConVar | Default | Description |
+| :--- | :---: | :--- |
+| `sm_votekick_delay` | `60` | Minimum delay (in sec.) allowed between votes |
+| `sm_votekick_timeout` | `10` | How long (in sec.) the vote lasts |
+| `sm_votekick_announcedelay` | `0.0` | Delay (in sec.) between announcement and vote menu appearing |
+| `sm_votekick_kicktime` | `3600` | How long (in sec.) a kicked player remains blocked from rejoining |
+| `sm_votekick_minplayers` | `1` | Minimum players present in game to allow starting a vote (Co-op) |
+| `sm_votekick_minplayers_versus` | `1` | Minimum players present in team to allow starting a vote (Versus) |
+| `sm_votekick_accessflag` | `""` | Admin flag required to start a vote (leave empty to allow everybody) |
+| `sm_votekick_vetoflag` | `"d"` | Admin flag required to veto / force-pass a vote |
+| `sm_votekick_log` | `1` | Enable logging to `logs/vote_kick.log`? (`1` = Yes, `0` = No) |
+| `sm_votekick_show_kick_reason` | `0` | Allow selecting a kick reason? (`1` = Yes, `0` = No) |
+| `sm_votekick_show_bots` | `0` | Allow vote-kicking Survivor bots? (`1` = Yes, `0` = No) |
+| `sm_votekick_show_self` | `0` | Allow self-kick (for debugging)? (`1` = Yes, `0` = No) |
+| `sm_votekick_show_vote_details` | `1` | Display detailed Yes / No / Unanswered vote counts? (`1` = Yes, `0` = No) |
+| `sm_votekick_use_banfile` | `0` | Enable file-based temporary bans via `data/votekick_ban.txt`? (`1` = Yes, `0` = No) |
+| `sm_votekick_use_banfile_log` | `1` | Log connection attempts by file-banned players? (`1` = Yes, `0` = No) |
+| `sm_votekick_versus_inactive_time` | `45` | Time (in sec.) without input before a live Versus player is considered AFK and must vote manually |
+| `sm_votekick_initiator_anonymous` | `1` | Keep the vote initiator anonymous? (`1` = Yes, `0` = No) |
+| `sm_votekick_otherteam_info_level` | `1` | Information shown to the opposing team in Versus (`0` = Everything, `1` = Little, `2` = Somewhat more) |
 
-        * (SteamId and nicknames with simple mask * are allowed).
+## Commands
 
-    - data/votekick_reason.txt - list of kick reasons (optionally, must be supplied with appropriate translation in file: l4d_votekick.phrases.txt).
+- `sm_vk` / `sm_votekick` *(and `sm_voteban` if not registered by another plugin)* – Open menu to select a player to kick or un-kick
+- `sm_veto` – Veto the current vote (admin)
+- `sm_votepass` / `sm_pass` – Force-pass the current vote (admin)
 
-    Guide to add more kick reasons:
+## Requirements
 
-        - Add new line in data/votekick_reason.txt
-        - Edit translation file to add new entry similar to "Rusher" in file: translations/l4d_votekick.phrases.txt
-    
-    - data/votekick_ban.txt - list of users you may not want to connect for a given time period. Optional. Only read/created (if not present) if cvar sm_votekick_use_banfile = 1 (default: 0).
+- SourceMod **1.10+**
+- GeoIP extension *(included with SourceMod)*
 
-        * Format: SteamId, Start (Unixtime), Minutes, Self note
+## Supported Languages
 
-    - data/votekick_ban_lastwrite.txt - timestamp file. Optional. Only read/created (if not present) if cvar sm_votekick_use_banfile = 1 (default: 0).
+- Chinese – Simplified (`chi`) & Traditional (`zho`)
+- English (`en` – mandatory base file)
+- French (`fr`)
+- German (`de`)
+- Japanese (`jp`)
+- Polish (`pl`)
+- Portuguese – Brazilian (`pt`) & European (`pt_p`)
+- Russian (`ru`)
+- Spanish (`es`)
+- Turkish (`tr`)
+- Ukrainian (`ua`)
 
-Permissions:
+## Installation
 
-    - by default, vote can be started by player with "k" (StartVote) flag (adjustable).
-    - by default, vote can be vetoed or force passed by player with "d" (Ban) flag (adjustable).
-    - ability to set a minimum time to allow voting to be repeated.
-    - ability to set a minimum number of players to hold a vote.
-    - admins cannot target root admin.
-    - non-admins cannot target admins.
-    - users with lower immunity level cannot target users with higher level.
-    - everybody able to start vote kick against users from deny list (regardless of sm_votekick_accessflag ConVar settings).
-    - (in versus) users can't target users from opposite team
+1. Compile `scripting/l4d_votekick.sp` (or copy `l4d_votekick.smx`) to `addons/sourcemod/plugins/`.
+2. Copy `translations/l4d_votekick.phrases.txt` (mandatory) and any desired language subfolders (`chi`, `de`, `es`, `fr`, `jp`, `pl`, `pt`, `pt_p`, `ru`, `tr`, `ua`, `zho`) to `addons/sourcemod/translations/`.
+3. Copy `data/votekick_reason.txt` and `data/votekick_vote_block.txt` to `addons/sourcemod/data/`.
+4. *(Optional)* To use temporary file bans, set `sm_votekick_use_banfile "1"` in `cfg/sourcemod/sm_votekick.cfg`. `data/votekick_ban.txt` and `data/votekick_ban_lastwrite.txt` will be created automatically.
 
-Settings (ConVars):
+## Credits
 
-    - sm_votekick_delay - def.: 60 - Minimum delay (in sec.) allowed between votes
-    - sm_votekick_timeout - def.: 10 - How long (in sec.) does the vote last
-    - sm_votekick_announcedelay - def.: 0.0 - Delay (in sec.) between announce and vote menu appearing
-    - sm_votekick_kicktime - def.: 3600 - How long player will be kicked (in sec.)
-    - sm_votekick_minplayers - def.: 1 - Minimum players present in game to allow starting vote for kick
-    - sm_votekick_minplayers_versus - def.: 1 - Minimum players present in team to allow starting vote for kick (Versus gamemode)
-    - sm_votekick_accessflag - def.: "" (StartVote) - Admin flag required to start the vote (leave empty to allow for everybody)
-    - sm_votekick_vetoflag - def.: "d" (Ban) - Admin flag required to veto/votepass the vote
-    - sm_votekick_log - def.: 1 - Use logging? (1 - Yes / 0 - No)
-    - sm_votekick_show_kick_reason - def: 0 - Allow to select kick reason? (1 - Yes / 0 - No)
-    - sm_votekick_show_bots - def.: 0 - Allow to vote kick survivor bots? (1 - Yes / 0 - No)
-    - sm_votekick_show_self - def.: 0 - Allow to self-kick (for debug purposes)? (1 - Yes / 0 - No)
-    - sm_votekick_show_vote_details - def.: 1 - Allow to show number of yesVotes - noVotes? (1 - Yes / 0 - No)
-    - sm_votekick_use_banfile - def.: 0 - Use file based temporary bans? (1 - Yes / 0 - No)
-    - sm_votekick_use_banfile_log - def.: 1 - File based temporary bans: log attempts to join the server? (1 - Yes / 0 - No)
-    - sm_votekick_versus_inactive_time - def.: 45 - Time (in sec.) after which an inactive player is considered AFK. In a kick vote against him, he can then only vote manually
-	- sm_votekick_initiator_anonymous - def.: 1 - Should the initiator of the kickvote remain anonymous? (1 - Yes / 0 - No)
-	- sm_votekick_otherteam_info_level - def.: 1 - Amount of information provided to the other team (Versus) (0 - Everything / 1 - Little / 2 - Somewhat more)
+- **D1maxa** – For the initial plugin
+- **Dragokas** – Much thanks for his outstanding and inspiring work on *"[L4D] Votekick (no black screen)"* on which this fork is based
+- **alliedfront** – Versus support, temporary banfile system, auto-voting, anonymity & opposing-team info controls
 
-Commands:
+## References
 
-    - sm_vk - Show menu to select player to vote for kick/unkick
-    - sm_votekick - same as sm_vk
-    - sm_veto - Allow admin to veto current vote
-    - sm_votepass - Allow admin to bypass current vote
-    - sm_pass - same as sm_votepass
-
-Requirements:
-
-    - GeoIP extension (included in SourceMod).
-    - SourceMod v.1.10+
-
-Languages:
-
-    - Chinese
-    - English
-    - French
-    - German
-    - Polish
-    - Russian
-    - Spanish
-    - Ukrainian
-
-Installation:
-
-    - copy smx file to addons/sourcemod/plugins/
-    - copy files and folders in translations/ to addons/sourcemod/translations/
-    - Note: only addons/sourcemod/translations/l4d_votekick.phrases.txt is mandatory, other language files are optional.
-    - copy data/ .txt files to addons/sourcemod/data/
-    - banfile:
-      to enable, set sm_votekick_use_banfile = 1 in the cfg file. 	  
-      * file data/votekick_ban.txt will be created with next map start/change, if it not already exists.
-      There You can add a player's STEAM Id to exclude them from connection
-      * file data/votekick_ban_lastwrite.txt will be created with next map start/change, if it not already exists.    
-      to disable, set sm_votekick_use_banfile = 0 in the cfg file (effective with the next map change).
-    
-Credits:
-
-    - D1maxa – for the initial plugin
-    - Dragokas – much thanks for his outstanding and inspiring work on which this plugin is based
-  
-References:
-    
-    - [L4D1 & L4D2] Votekick (Co-op & Versus): https://forums.alliedmods.net/showthread.php?t=349341
-	- [L4D1 & L4D2] Votekick (Co-op & Versus) @ Github: https://github.com/Hubfront/L4D1-L4D2-Votekick-Coop-Versus
+- AlliedModders Thread: https://forums.alliedmods.net/showthread.php?t=349341
+- GitHub Repository: https://github.com/Hubfront/L4D1-L4D2-Votekick-Coop-Versus

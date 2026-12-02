@@ -10,11 +10,10 @@
 {
 	"Player To Kick"
 	{
-		"fr"		"Sélectionnez le joueur à expulser / désexpulser:"		
+		"fr"		"Sélectionnez le joueur à expulser / débannir :"
 	}
 	"not_enough_players"
 	{
-		"#format"	"{1:i}"
 		"fr"		"{orange}Pas assez de joueurs pour lancer le vote. {cyan}Minimum requis : {1}"
 	}
 	"not_in_game"
@@ -43,17 +42,15 @@
 	}
 	"vote_started_announce"
 	{
-		"#format"	"{1:s}"
 		"fr"		"Voulez-vous expulser {1} ?"
 	}
 	"vote_started_announce_unkick"
 	{
-		"#format"	"{1:s}"
-		"fr"		"Voulez-vous débanir {1} ?"
+		"fr"		"Voulez-vous débannir {1} ?"
 	}
 	"vote_started"
 	{
-		"fr"		"{cyan}%N {orange}lancer un vote pour expulser {cayenne}%s\n"
+		"fr"		"{cyan}%N {white}a lancé un vote pour expulser {cyan}%s{white}\n"
 	}
 	"vote_started_anonymous_initiator"
 	{
@@ -61,11 +58,11 @@
 	}
 	"vote_started_otherteam"
 	{
-		"fr"		"L'équipe adverse a commencé à voter pour savoir s'il fallait expulser un joueur."
+		"fr"		"L'équipe adverse a lancé un vote pour expulser un joueur.\n"
 	}
 	"vote_started_unkick"
 	{
-		"fr"		"{cyan}%N {orange}a lancé un vote pour annuler l'expulsion de : {cyan}%s"
+		"fr"		"{cyan}%N {white}a lancé un vote pour annuler l'expulsion de : {cyan}%s"
 	}
 	"Yes"
 	{
@@ -89,38 +86,35 @@
 	}
 	"vote_failed"
 	{
-		"fr"		"Le vote n’a pas abouti."
+		"fr"		"Le vote n'a pas abouti."
 	}
 	"vote_failed_otherteam"
 	{
-		"fr"		"Un vote de kick par l'autre équipe a échoué."
+		"fr"		"Le vote d'expulsion de l'autre équipe a échoué."
 	}
 	"vote_failed_unkick"
 	{
-		"fr"		"Le vote pour annuler l'expulsion {orange} a échoué."
+		"fr"		"Le vote pour annuler l'expulsion a échoué."
 	}
 	"vote_success"
 	{
-		"#format"	"{1:s}"
-		"fr"		"{cyan}{1}{white}est expulsé"
+		"fr"		"{cyan}{1} {white}est expulsé"
 	}
 	"vote_success_otherteam"
 	{
-		"#format"	"{1:s}"
 		"fr"		"L'autre équipe a expulsé {1} par vote"
 	}
 	"vote_success_unkick"
 	{
-		"#format"	"{1:s}"
-		"fr"		"{cyan}{1} {orange}- le verrou est levé."
+		"fr"		"{cyan}{1} {orange}- le blocage est levé."
 	}
 	"kick_reason"
 	{
-		"fr"		"Vous avez été exclu du tour de jeu"
+		"fr"		"Vous avez été exclu de la session"
 	}
 	"kick_for"
 	{
-		"fr"		"Expulsé à cause de"
+		"fr"		"Expulsé pour"
 	}
 	"Reason_Menu"
 	{
@@ -128,15 +122,15 @@
 	}
 	"Reason"
 	{
-		"fr"		"{white}Raison:{orange}"
+		"fr"		"{white}Raison :{orange}"
 	}
 	"Bad language"
 	{
-		"fr"		"gros mots"
+		"fr"		"Langage inapproprié"
 	}
 	"Cheater"
 	{
-		"fr"		"Tricheuse"
+		"fr"		"Tricheur"
 	}
 	"Rusher"
 	{
@@ -148,7 +142,7 @@
 	}
 	"Griefing"
 	{
-		"fr"		"trouble-fête"
+		"fr"		"Anti-jeu (Griefing)"
 	}
 	"Microphone"
 	{
@@ -161,10 +155,10 @@
 	"AFK"
 	{
 		"fr"		"AFK"
-	}	
+	}
 	"Other"
 	{
-		"fr"		"Autres raisons"
+		"fr"		"Autre raison"
 	}
 	"Reason not specified"
 	{
@@ -176,7 +170,7 @@
 	}
 	"note_to_target_automatic_vote"
 	{
-		"fr"		"{green}Remarque : votre vote contre sera automatiquement exprimé"
+		"fr"		"{green}Remarque : votre vote contre sera automatiquement exprimé"
 	}
 	"note_to_target_manual_vote"
 	{

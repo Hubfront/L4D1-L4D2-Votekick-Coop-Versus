@@ -1,0 +1,203 @@
+/*
+	Following named colors are supported:
+	 - {white}	(use instead of \x01 )
+	 - {cyan}	(use instead of \x03 )
+	 - {orange}	(use instead of \x04 )
+	 - {green}	(use instead of \x05 )
+*/
+
+"Phrases"
+{
+	"Player To Kick"
+	{
+		"tr"		"Atılacak / yasağı kaldırılacak oyuncuyu seçin:"
+	}
+	"not_enough_players"
+	{
+		"tr"		"{orange}Oylamayı başlatmak için yeterli oyuncu yok. {cyan}Gerekli en az sayı: {1}"
+	}
+	"not_in_game"
+	{
+		"tr"		"{orange}Oyuncu zaten oyundan ayrıldı."
+	}
+	"no_access_specific"
+	{
+		"tr"		"{cyan}%N{orange}, {cyan}%s{orange} adlı oyuncuyu atmak için oylama başlatmayı denedi ancak yetkisi yok."
+	}
+	"no_access_specific_unkick"
+	{
+		"tr"		"{cyan}%N{orange}, {cyan}%s{orange} adlı oyuncunun yasağını kaldırmak için oylama başlatmayı denedi ancak yetkisi yok."
+	}
+	"no_access"
+	{
+		"tr"		"Erişim izniniz yok."
+	}
+	"no_access_immunity"
+	{
+		"tr"		"Hedef oyuncunun dokunulmazlık seviyesi daha yüksek."
+	}
+	"other_vote"
+	{
+		"tr"		"{orange}Başka bir oylama henüz bitmedi!"
+	}
+	"vote_started_announce"
+	{
+		"tr"		"{1} adlı oyuncuyu atmak istiyor musunuz?"
+	}
+	"vote_started_announce_unkick"
+	{
+		"tr"		"{1} adlı oyuncunun yasağını kaldırmak istiyor musunuz?"
+	}
+	"vote_started"
+	{
+		"tr"		"{cyan}%N{white}, {cyan}%s{white} adlı oyuncuyu atmak için oylama başlattı\n"
+	}
+	"vote_started_anonymous_initiator"
+	{
+		"tr"		"{cyan}%s{white} adlı oyuncuyu atmak için oylama başlatıldı.\n"
+	}
+	"vote_started_otherteam"
+	{
+		"tr"		"Karşı takım bir oyuncuyu atmak için oylama başlattı.\n"
+	}
+	"vote_started_unkick"
+	{
+		"tr"		"{cyan}%N{white}, yasağı kaldırmak için oylama başlattı: {cyan}%s"
+	}
+	"vote_started_unkick_anonymous_initiator"
+	{
+		"tr"		"{cyan}%s{white} adlı oyuncunun yasağını kaldırmak için oylama başlatıldı.\n"
+	}
+	"vote_started_unkick_otherteam"
+	{
+		"tr"		"Karşı takım şu oyuncunun yasağını kaldırmak için oylama başlattı: {cyan}%s"
+	}
+	"Yes"
+	{
+		"tr"		"Evet"
+	}
+	"No"
+	{
+		"tr"		"Hayır"
+	}
+	"too_often"
+	{
+		"tr"		"{orange}Bu kadar sık oylama başlatamazsınız!"
+	}
+	"veto"
+	{
+		"tr"		"{orange}Mevcut oylama {cyan}%N{orange} tarafından veto edildi"
+	}
+	"votepass"
+	{
+		"tr"		"{green}Mevcut oylama {cyan}%N{green} tarafından onaylandı"
+	}
+	"vote_failed"
+	{
+		"tr"		"Atma oylaması başarısız oldu."
+	}
+	"vote_failed_otherteam"
+	{
+		"tr"		"Karşı takımın atma oylaması başarısız oldu."
+	}
+	"vote_failed_unkick"
+	{
+		"tr"		"Yasağı kaldırma oylaması başarısız oldu."
+	}
+	"vote_success"
+	{
+		"tr"		"{cyan}{1} {white}oyundan atıldı"
+	}
+	"vote_success_otherteam"
+	{
+		"tr"		"Karşı takım oylamayla {1} adlı oyuncuyu attı"
+	}
+	"vote_success_unkick"
+	{
+		"tr"		"{cyan}{1} {white}- yasak kaldırıldı"
+	}
+	"kick_reason"
+	{
+		"tr"		"Oturumdan atıldınız"
+	}
+	"kick_for"
+	{
+		"tr"		"Atılma sebebi"
+	}
+	"time_left"
+	{
+		"tr"		"({1} dk. kaldı)"
+	}
+	"Reason_Menu"
+	{
+		"tr"		"Sebep"
+	}
+	"Reason"
+	{
+		"tr"		"{white}Sebep:{orange}"
+	}
+	"Bad language"
+	{
+		"tr"		"Küfür / Hakaret"
+	}
+	"Cheater"
+	{
+		"tr"		"Hileci (Cheater)"
+	}
+	"Rusher"
+	{
+		"tr"		"Rusher (Önden koşma)"
+	}
+	"Friendly fire"
+	{
+		"tr"		"Dost ateşi"
+	}
+	"Griefing"
+	{
+		"tr"		"Oyunbozanlık (Griefing)"
+	}
+	"Microphone"
+	{
+		"tr"		"Mikrofon sorunları"
+	}
+	"Microphone issues"
+	{
+		"tr"		"Mikrofon sorunları"
+	}
+	"AFK"
+	{
+		"tr"		"AFK"
+	}
+	"Other"
+	{
+		"tr"		"Diğer"
+	}
+	"Reason not specified"
+	{
+		"tr"		"Sebep belirtilmedi"
+	}
+	"detailed_vote_results"
+	{
+		"tr"		"Oylama bitti. ({green}Evet{white} - {orange}Hayır{white} - Kararsız): {green}%d{white} - {orange}%d{white} - %d"
+	}
+	"steamid_is_banned"
+	{
+		"tr"		"STEAM UserID %s yasaklandı"
+	}
+	"note_to_target_automatic_vote"
+	{
+		"tr"		"{green}Not: Karşı oyunuz otomatik olarak kullanılacaktır"
+	}
+	"note_to_target_manual_vote"
+	{
+		"tr"		"{orange}Hareketsiz (AFK) olduğunuz için karşı oyunuzu elle vermelisiniz"
+	}
+	"survivor"
+	{
+		"tr"		"Kazazede"
+	}
+	"infected"
+	{
+		"tr"		"Enfekte"
+	}
+}

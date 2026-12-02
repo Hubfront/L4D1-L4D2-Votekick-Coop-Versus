@@ -1,5 +1,7 @@
-STEAM_1:0:XXXXXXXXX
-Ведьмак*
-Beдьмak*
-bу FrеeТР*
-by FreeTP*
+// List of players excluded from starting a votekick (and targetable by everyone regardless of sm_votekick_accessflag).
+// Supported formats: Steam2 ID (e.g. STEAM_1:0:12345678), exact nickname, or nickname with '*' wildcard mask.
+// STEAM_1:0:XXXXXXXXX
+*Ведьмак*
+*Beдьмak*
+*bу FrеeТР*
+*by FreeTP*

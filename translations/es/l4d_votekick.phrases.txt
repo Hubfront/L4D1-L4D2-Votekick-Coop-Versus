@@ -10,11 +10,10 @@
 {
 	"Player To Kick"
 	{
-		"es"		"Seleccionar jugador para expulsar/desbanear:"		
+		"es"		"Seleccionar jugador para expulsar / desbanear:"
 	}
 	"not_enough_players"
 	{
-		"#format"	"{1:i}"
 		"es"		"{orange}No hay suficientes jugadores para iniciar la votación. {cyan}Mínimo requerido: {1}"
 	}
 	"not_in_game"
@@ -23,11 +22,11 @@
 	}
 	"no_access_specific"
 	{
-		"es"		"{cyan}%N {orange}intentó iniciar una votación para expulsar a {cyan}%s{orange} pero no tiene acceso."
+		"es"		"{cyan}%N {orange}intentó iniciar una votación para expulsar a {cyan}%s{orange}, pero no tiene acceso."
 	}
 	"no_access_specific_unkick"
 	{
-		"es"		"{cyan}%N {orange}intentó desbloquear {cyan}%s{orange} pero no tiene acceso."
+		"es"		"{cyan}%N {orange}intentó levantar el bloqueo de {cyan}%s{orange}, pero no tiene acceso."
 	}
 	"no_access"
 	{
@@ -43,17 +42,15 @@
 	}
 	"vote_started_announce"
 	{
-		"#format"	"{1:s}"
-		"es"		"Do you want to kick: {1} ?"
+		"es"		"¿Quieres expulsar a: {1} ?"
 	}
 	"vote_started_announce_unkick"
 	{
-		"#format"	"{1:s}"
-		"es"		"Do you want to remove the kick from: {1} ?"
+		"es"		"¿Quieres levantar el bloqueo de: {1} ?"
 	}
 	"vote_started"
 	{
-		"es"		"{cyan}%N {orange}ha iniciado una votación contra {cyan}%s{white}\n"
+		"es"		"{cyan}%N {white}ha iniciado una votación contra {cyan}%s{white}\n"
 	}
 	"vote_started_anonymous_initiator"
 	{
@@ -61,15 +58,11 @@
 	}
 	"vote_started_otherteam"
 	{
-		"es"		"El equipo contrario ha comenzado a votar sobre si expulsar a un jugador."
-	}
-	"vote_started_anonymous"
-	{
-		"es"		"El equipo %s ha iniciado una votación para expulsar a un jugador.\n"
+		"es"		"El equipo contrario ha iniciado una votación para expulsar a un jugador.\n"
 	}
 	"vote_started_unkick"
 	{
-		"es"		"{cyan}%N {orange}ha iniciado una votación para desbanear a {cyan}%s{white}"
+		"es"		"{cyan}%N {white}ha iniciado una votación para desbanear a: {cyan}%s"
 	}
 	"Yes"
 	{
@@ -97,7 +90,7 @@
 	}
 	"vote_failed_otherteam"
 	{
-		"es"		"Una votación de expulsión por parte del otro equipo falló."
+		"es"		"La votación de expulsión del otro equipo falló."
 	}
 	"vote_failed_unkick"
 	{
@@ -105,22 +98,19 @@
 	}
 	"vote_success"
 	{
-		"#format"	"{1:s}"
 		"es"		"{cyan}{1}{white} fue expulsado"
 	}
 	"vote_success_otherteam"
 	{
-		"#format"	"{1:s}"
 		"es"		"El otro equipo expulsó a {cyan}{1}{white} por votación"
 	}
 	"vote_success_unkick"
 	{
-		"#format"	"{1:s}"
 		"es"		"{cyan}{1} {orange}- Se levantó el bloqueo"
 	}
 	"kick_reason"
 	{
-		"es"		"You have been kicked from session"
+		"es"		"Has sido expulsado de la sesión"
 	}
 	"kick_for"
 	{
@@ -136,7 +126,7 @@
 	}
 	"Bad language"
 	{
-		"es"		"comportamiento inaceptable"
+		"es"		"Comportamiento inaceptable"
 	}
 	"Cheater"
 	{
@@ -148,7 +138,7 @@
 	}
 	"Friendly fire"
 	{
-		"es"		"Friendly fire"
+		"es"		"Fuego amigo"
 	}
 	"Griefing"
 	{
@@ -165,14 +155,14 @@
 	"AFK"
 	{
 		"es"		"AFK"
-	}	
+	}
 	"Other"
 	{
 		"es"		"Otra razón"
 	}
 	"Reason not specified"
 	{
-		"es"		"Razón no dada"
+		"es"		"Razón no especificada"
 	}
 	"detailed_vote_results"
 	{

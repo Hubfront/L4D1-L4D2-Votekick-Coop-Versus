@@ -10,12 +10,11 @@
 {
 	"Player To Kick"
 	{
-		"de"		"Spieler auswählen, um ihn rauszuwerfen / um seine Sperre aufzuheben:
+		"de"		"Spieler auswählen, um ihn rauszuwerfen / um seine Sperre aufzuheben:"
 	}
 	"not_enough_players"
 	{
-		"#format"	"{1:i}"
-		"de"		"{orange}Zu wenig Spieler für Abstimmung{white}. {cyan}Mindestens erforderlich: {1}:
+		"de"		"{orange}Zu wenig Spieler für Abstimmung{white}. {cyan}Mindestens erforderlich: {1}"
 	}
 	"not_in_game"
 	{
@@ -43,12 +42,10 @@
 	}
 	"vote_started_announce"
 	{
-		"#format"	"{1:s}"
 		"de"		"Möchtest Du {1} rauswerfen ?"
 	}
 	"vote_started_announce_unkick"
 	{
-		"#format"	"{1:s}"
 		"de"		"Möchtest Du die Sperre von {1} aufheben ?"
 	}
 	"vote_started"
@@ -105,21 +102,18 @@
 	}
 	"vote_failed_unkick"
 	{
-		"de"		"{cyan}%N {white}- Die Sperre wurde nach Abstimmung nicht aufgehoben."
+		"de"		"{cyan}%s {white}- Die Sperre wurde nach Abstimmung nicht aufgehoben."
 	}
 	"vote_success"
 	{
-		"#format"	"{1:s}"
 		"de"		"{cyan}{1}{white} wird rausgeworfen"
 	}
 	"vote_success_otherteam"
 	{
-		"#format"	"{1:s}"
 		"de"		"{1} wird nach Abstimmung des anderen Teams rausgeworfen"
 	}
 	"vote_success_unkick"
 	{
-		"#format"	"{1:s}"
 		"de"		"{cyan}{1}{white} - Sperre aufgehoben"
 	}
 	"kick_for"
@@ -160,12 +154,12 @@
 	}
 	"Microphone issues"
 	{
-		"de"		"Microfonprobleme"
+		"de"		"Mikrofonprobleme"
 	}
 	"AFK"
 	{
 		"de"		"AFK"
-	}	
+	}
 	"Other"
 	{
 		"de"		"Anderer Grund"

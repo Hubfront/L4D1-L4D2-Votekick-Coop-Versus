@@ -1,0 +1,203 @@
+/*
+	Following named colors are supported:
+	 - {white}	(use instead of \x01 )
+	 - {cyan}	(use instead of \x03 )
+	 - {orange}	(use instead of \x04 )
+	 - {green}	(use instead of \x05 )
+*/
+
+"Phrases"
+{
+	"Player To Kick"
+	{
+		"zho"		"選擇要踢出 / 解除踢出的玩家："
+	}
+	"not_enough_players"
+	{
+		"zho"		"{orange}玩家人數不足，無法發起投票。{cyan}最低需求人數：{1}"
+	}
+	"not_in_game"
+	{
+		"zho"		"{orange}該玩家已中斷連線。"
+	}
+	"no_access_specific"
+	{
+		"zho"		"{cyan}%N {orange}嘗試發起踢出 {cyan}%s{orange} 的投票，但沒有權限。"
+	}
+	"no_access_specific_unkick"
+	{
+		"zho"		"{cyan}%N {orange}嘗試發起解除踢出 {cyan}%s{orange} 的投票，但沒有權限。"
+	}
+	"no_access"
+	{
+		"zho"		"沒有權限。"
+	}
+	"no_access_immunity"
+	{
+		"zho"		"目標玩家擁有較高的免疫權限。"
+	}
+	"other_vote"
+	{
+		"zho"		"{orange}另一項投票尚未結束！"
+	}
+	"vote_started_announce"
+	{
+		"zho"		"是否要踢出：{1} ？"
+	}
+	"vote_started_announce_unkick"
+	{
+		"zho"		"是否要解除對 {1} 的踢出封鎖？"
+	}
+	"vote_started"
+	{
+		"zho"		"{cyan}%N {white}發起了踢出 {cyan}%s{white} 的投票\n"
+	}
+	"vote_started_anonymous_initiator"
+	{
+		"zho"		"踢出 {cyan}%s{white} 的投票已開始。\n"
+	}
+	"vote_started_otherteam"
+	{
+		"zho"		"對方隊伍發起了一項踢出隊員的投票。\n"
+	}
+	"vote_started_unkick"
+	{
+		"zho"		"{cyan}%N {white}發起了解除踢出投票：{cyan}%s"
+	}
+	"vote_started_unkick_anonymous_initiator"
+	{
+		"zho"		"解除踢出 {cyan}%s{white} 的投票已開始。\n"
+	}
+	"vote_started_unkick_otherteam"
+	{
+		"zho"		"對方隊伍發起了解除踢出投票：{cyan}%s"
+	}
+	"Yes"
+	{
+		"zho"		"是"
+	}
+	"No"
+	{
+		"zho"		"否"
+	}
+	"too_often"
+	{
+		"zho"		"{orange}您不能過於頻繁地發起投票！"
+	}
+	"veto"
+	{
+		"zho"		"{orange}目前的投票已被 {cyan}%N{orange} 否決"
+	}
+	"votepass"
+	{
+		"zho"		"{green}目前的投票已由 {cyan}%N{green} 直接通過"
+	}
+	"vote_failed"
+	{
+		"zho"		"踢出投票未通過。"
+	}
+	"vote_failed_otherteam"
+	{
+		"zho"		"對方隊伍的踢出投票未通過。"
+	}
+	"vote_failed_unkick"
+	{
+		"zho"		"解除封鎖的投票未通過。"
+	}
+	"vote_success"
+	{
+		"zho"		"{cyan}{1} {white}已被踢出"
+	}
+	"vote_success_otherteam"
+	{
+		"zho"		"對方隊伍透過投票踢出了 {1}"
+	}
+	"vote_success_unkick"
+	{
+		"zho"		"{cyan}{1} {white}- 封鎖已解除"
+	}
+	"kick_reason"
+	{
+		"zho"		"您已被踢出遊戲"
+	}
+	"kick_for"
+	{
+		"zho"		"踢出原因"
+	}
+	"time_left"
+	{
+		"zho"		"(剩餘 {1} 分鐘)"
+	}
+	"Reason_Menu"
+	{
+		"zho"		"原因"
+	}
+	"Reason"
+	{
+		"zho"		"{white}原因：{orange}"
+	}
+	"Bad language"
+	{
+		"zho"		"不當言論 / 髒話"
+	}
+	"Cheater"
+	{
+		"zho"		"作弊者"
+	}
+	"Rusher"
+	{
+		"zho"		"衝鋒者 (Rusher)"
+	}
+	"Friendly fire"
+	{
+		"zho"		"誤傷隊友"
+	}
+	"Griefing"
+	{
+		"zho"		"惡意破壞遊戲"
+	}
+	"Microphone"
+	{
+		"zho"		"麥克風問題"
+	}
+	"Microphone issues"
+	{
+		"zho"		"麥克風問題"
+	}
+	"AFK"
+	{
+		"zho"		"AFK"
+	}
+	"Other"
+	{
+		"zho"		"其他原因"
+	}
+	"Reason not specified"
+	{
+		"zho"		"未說明原因"
+	}
+	"detailed_vote_results"
+	{
+		"zho"		"投票結束。（{green}是{white} - {orange}否{white} - 未投票）：{green}%d{white} - {orange}%d{white} - %d"
+	}
+	"steamid_is_banned"
+	{
+		"zho"		"STEAM UserID %s 已被封鎖"
+	}
+	"note_to_target_automatic_vote"
+	{
+		"zho"		"{green}提示：您的反對票將會自動投出"
+	}
+	"note_to_target_manual_vote"
+	{
+		"zho"		"{orange}由於您處於閒置狀態，必須手動投下反對票"
+	}
+	"survivor"
+	{
+		"zho"		"倖存者"
+	}
+	"infected"
+	{
+		"zho"		"感染者"
+	}
+}

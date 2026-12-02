@@ -10,11 +10,10 @@
 {
 	"Player To Kick"
 	{
-		"chi"		"选择要踢出/取消踢出的球员："		
+		"chi"		"选择要踢出 / 取消踢出的玩家："
 	}
 	"not_enough_players"
 	{
-		"#format"	"{1:i}"
 		"chi"		"{orange}玩家数量不足，无法开始投票。{cyan}最低要求：{1}"
 	}
 	"not_in_game"
@@ -23,19 +22,19 @@
 	}
 	"no_access_specific"
 	{
-		"chi"		"{cyan}%N {orange} 尝试发起投票以踢出 {cyan}%s{orange}，但没有权限。"
+		"chi"		"{cyan}%N {orange}尝试发起投票以踢出 {cyan}%s{orange}，但没有权限。"
 	}
 	"no_access_specific_unkick"
 	{
-		"chi"		"{cyan}%N {orange} 尝试发起投票以取消踢出 {cyan}%s{orange}，但没有访问权限。"
+		"chi"		"{cyan}%N {orange}尝试发起投票以取消踢出 {cyan}%s{orange}，但没有访问权限。"
 	}
 	"no_access"
 	{
-		"chi"		"无法访问。"
+		"chi"		"没有权限。"
 	}
 	"no_access_immunity"
 	{
-		"chi"		"目标具有较高的免疫力。"
+		"chi"		"目标玩家拥有更高的免疫权限。"
 	}
 	"other_vote"
 	{
@@ -43,17 +42,15 @@
 	}
 	"vote_started_announce"
 	{
-		"#format"	"{1:s}"
 		"chi"		"您想踢出：{1} 吗？"
 	}
 	"vote_started_announce_unkick"
 	{
-		"#format"	"{1:s}"
-		"chi"		"您想要从 {1} 中移除踢出吗？"
+		"chi"		"您想解除对 {1} 的踢出禁令吗？"
 	}
 	"vote_started"
 	{
-		"chi"		"{cyan}%N {qhite}发起了一项投票，以踢出 {cyan}%s\n"
+		"chi"		"{cyan}%N {white}发起了一项踢出 {cyan}%s{white} 的投票\n"
 	}
 	"vote_started_anonymous_initiator"
 	{
@@ -61,19 +58,19 @@
 	}
 	"vote_started_otherteam"
 	{
-		"chi"		"对方球队已开始投票决定是否踢出一名球员。"
+		"chi"		"对方队伍发起了一项踢出队员的投票。\n"
 	}
 	"vote_started_unkick"
 	{
-		"chi"		"{cyan}%N {orange} 发起投票取消来自 {cyan}% 的踢出：%s"
+		"chi"		"{cyan}%N {white}发起了取消踢出投票：{cyan}%s"
 	}
 	"Yes"
 	{
-		"chi"		"是的"
+		"chi"		"是"
 	}
 	"No"
 	{
-		"chi"		"不"
+		"chi"		"否"
 	}
 	"too_often"
 	{
@@ -81,37 +78,34 @@
 	}
 	"veto"
 	{
-		"chi"		"{orange}当前投票被{cyan}%N否决"
+		"chi"		"{orange}当前投票被 {cyan}%N{orange} 否决"
 	}
 	"votepass"
 	{
-		"chi"		"{green}当前投票已由{cyan}%N通过"
+		"chi"		"{green}当前投票已由 {cyan}%N{green} 直接通过"
 	}
 	"vote_failed"
 	{
-		"chi"		"踢出投票 失败。"
+		"chi"		"踢出投票未通过。"
 	}
 	"vote_failed_otherteam"
 	{
-		"chi"		"另一支球队的踢出投票失败。"
+		"chi"		"对方队伍的踢出投票未通过。"
 	}
 	"vote_failed_unkick"
 	{
-		"chi"		"{cyan}取消禁令{orange}的投票失败。"
+		"chi"		"取消禁令的投票未通过。"
 	}
 	"vote_success"
 	{
-		"#format"	"{1:s}"
-		"chi"		"{cyan}{1} {white} 被踢出"
+		"chi"		"{cyan}{1} {white}已被踢出"
 	}
 	"vote_success_otherteam"
 	{
-		"#format"	"{1:s}"
-		"chi"		"另一支球队以投票方式踢出{1}"
+		"chi"		"对方队伍投票踢出了 {1}"
 	}
 	"vote_success_unkick"
 	{
-		"#format"	"{1:s}"
 		"chi"		"{cyan}{1} {white}- 禁令已解除"
 	}
 	"kick_reason"
@@ -132,23 +126,23 @@
 	}
 	"Bad language"
 	{
-		"chi"		"脏话"
+		"chi"		"脏话 / 不当言论"
 	}
 	"Cheater"
 	{
-		"chi"		"骗子"
+		"chi"		"作弊者"
 	}
 	"Rusher"
 	{
-		"chi"		"冲锋者"
+		"chi"		"跑图者 (Rusher)"
 	}
 	"Friendly fire"
 	{
-		"chi"		"误伤友军"
+		"chi"		"误伤队友"
 	}
 	"Griefing"
 	{
-		"chi"		"恶意的"
+		"chi"		"恶意破坏游戏"
 	}
 	"Microphone"
 	{
@@ -161,7 +155,7 @@
 	"AFK"
 	{
 		"chi"		"AFK"
-	}	
+	}
 	"Other"
 	{
 		"chi"		"其他原因"
@@ -172,7 +166,7 @@
 	}
 	"detailed_vote_results"
 	{
-		"chi"		"投票结束。（{green}是{white} - {orange}否{white} - 未回答）：{green}%d{white} - {orange}%d{white} - %d"
+		"chi"		"投票结束。（{green}是{white} - {orange}否{white} - 未投票）：{green}%d{white} - {orange}%d{white} - %d"
 	}
 	"note_to_target_automatic_vote"
 	{
@@ -180,7 +174,7 @@
 	}
 	"note_to_target_manual_vote"
 	{
-		"chi"		"{orange}由于您不活跃，您需要手动投票反对"
+		"chi"		"{orange}由于您处于不活跃状态，您需要手动投票反对"
 	}
 	"survivor"
 	{
@@ -188,6 +182,6 @@
 	}
 	"infected"
 	{
-		"chi"		"已感染"
+		"chi"		"感染者"
 	}
 }

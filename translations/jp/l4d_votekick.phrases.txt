@@ -1,0 +1,203 @@
+/*
+	Following named colors are supported:
+	 - {white}	(use instead of \x01 )
+	 - {cyan}	(use instead of \x03 )
+	 - {orange}	(use instead of \x04 )
+	 - {green}	(use instead of \x05 )
+*/
+
+"Phrases"
+{
+	"Player To Kick"
+	{
+		"jp"		"追放 / 追放解除するプレイヤーを選択:"
+	}
+	"not_enough_players"
+	{
+		"jp"		"{orange}プレイヤー数が不足しているため投票を開始できません。{cyan}最低必要人数: {1}"
+	}
+	"not_in_game"
+	{
+		"jp"		"{orange}プレイヤーは既に切断しています。"
+	}
+	"no_access_specific"
+	{
+		"jp"		"{cyan}%N {orange}は {cyan}%s{orange} の追放投票を開始しようとしましたが、権限がありません。"
+	}
+	"no_access_specific_unkick"
+	{
+		"jp"		"{cyan}%N {orange}は {cyan}%s{orange} の追放解除投票を開始しようとしましたが、権限がありません。"
+	}
+	"no_access"
+	{
+		"jp"		"権限がありません。"
+	}
+	"no_access_immunity"
+	{
+		"jp"		"対象プレイヤーはより高い保護レベル（免疫）を持っています。"
+	}
+	"other_vote"
+	{
+		"jp"		"{orange}別の投票がまだ進行中です！"
+	}
+	"vote_started_announce"
+	{
+		"jp"		"{1} を追放しますか？"
+	}
+	"vote_started_announce_unkick"
+	{
+		"jp"		"{1} の追放を解除しますか？"
+	}
+	"vote_started"
+	{
+		"jp"		"{cyan}%N {white}が {cyan}%s{white} の追放投票を開始しました\n"
+	}
+	"vote_started_anonymous_initiator"
+	{
+		"jp"		"{cyan}%s{white} の追放投票が開始されました。\n"
+	}
+	"vote_started_otherteam"
+	{
+		"jp"		"相手チームがメンバーの追放投票を開始しました。\n"
+	}
+	"vote_started_unkick"
+	{
+		"jp"		"{cyan}%N {white}が追放解除の投票を開始しました: {cyan}%s"
+	}
+	"vote_started_unkick_anonymous_initiator"
+	{
+		"jp"		"{cyan}%s{white} の追放解除投票が開始されました。\n"
+	}
+	"vote_started_unkick_otherteam"
+	{
+		"jp"		"相手チームが追放解除の投票を開始しました: {cyan}%s"
+	}
+	"Yes"
+	{
+		"jp"		"はい"
+	}
+	"No"
+	{
+		"jp"		"いいえ"
+	}
+	"too_often"
+	{
+		"jp"		"{orange}短時間に続けて投票を開始することはできません！"
+	}
+	"veto"
+	{
+		"jp"		"{orange}現在の投票は {cyan}%N{orange} によって否決されました"
+	}
+	"votepass"
+	{
+		"jp"		"{green}現在の投票は {cyan}%N{green} によって強制可決されました"
+	}
+	"vote_failed"
+	{
+		"jp"		"追放投票は否決されました。"
+	}
+	"vote_failed_otherteam"
+	{
+		"jp"		"相手チームの追放投票は否決されました。"
+	}
+	"vote_failed_unkick"
+	{
+		"jp"		"追放解除の投票は否決されました。"
+	}
+	"vote_success"
+	{
+		"jp"		"{cyan}{1} {white}が追放されました"
+	}
+	"vote_success_otherteam"
+	{
+		"jp"		"相手チームが投票により {1} を追放しました"
+	}
+	"vote_success_unkick"
+	{
+		"jp"		"{cyan}{1} {white}- 追放が解除されました"
+	}
+	"kick_reason"
+	{
+		"jp"		"セッションから追放されました"
+	}
+	"kick_for"
+	{
+		"jp"		"追放理由"
+	}
+	"time_left"
+	{
+		"jp"		"(残り {1} 分)"
+	}
+	"Reason_Menu"
+	{
+		"jp"		"理由"
+	}
+	"Reason"
+	{
+		"jp"		"{white}理由:{orange}"
+	}
+	"Bad language"
+	{
+		"jp"		"暴言・不適切な発言"
+	}
+	"Cheater"
+	{
+		"jp"		"チーター"
+	}
+	"Rusher"
+	{
+		"jp"		"先行行為 (Rusher)"
+	}
+	"Friendly fire"
+	{
+		"jp"		"同士討ち (FF)"
+	}
+	"Griefing"
+	{
+		"jp"		"迷惑行為・荒らし"
+	}
+	"Microphone"
+	{
+		"jp"		"マイクの問題"
+	}
+	"Microphone issues"
+	{
+		"jp"		"マイクの問題"
+	}
+	"AFK"
+	{
+		"jp"		"放置 (AFK)"
+	}
+	"Other"
+	{
+		"jp"		"その他"
+	}
+	"Reason not specified"
+	{
+		"jp"		"理由の指定なし"
+	}
+	"detailed_vote_results"
+	{
+		"jp"		"投票終了 ({green}賛成{white} - {orange}反対{white} - 未投票): {green}%d{white} - {orange}%d{white} - %d"
+	}
+	"steamid_is_banned"
+	{
+		"jp"		"STEAM UserID %s はBANされています"
+	}
+	"note_to_target_automatic_vote"
+	{
+		"jp"		"{green}通知: あなたの反対票は自動的に投じられます"
+	}
+	"note_to_target_manual_vote"
+	{
+		"jp"		"{orange}離席中（非アクティブ）のため、手動で反対票を投じる必要があります"
+	}
+	"survivor"
+	{
+		"jp"		"生存者"
+	}
+	"infected"
+	{
+		"jp"		"感染者"
+	}
+}

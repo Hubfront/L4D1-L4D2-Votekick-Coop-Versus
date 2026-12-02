@@ -1,0 +1,203 @@
+/*
+	Following named colors are supported:
+	 - {white}	(use instead of \x01 )
+	 - {cyan}	(use instead of \x03 )
+	 - {orange}	(use instead of \x04 )
+	 - {green}	(use instead of \x05 )
+*/
+
+"Phrases"
+{
+	"Player To Kick"
+	{
+		"pt_p"		"Selecione o jogador para expulsar / remover expulsão:"
+	}
+	"not_enough_players"
+	{
+		"pt_p"		"{orange}Jogadores insuficientes para iniciar a votação. {cyan}Mínimo necessário: {1}"
+	}
+	"not_in_game"
+	{
+		"pt_p"		"{orange}O jogador já saiu do jogo."
+	}
+	"no_access_specific"
+	{
+		"pt_p"		"{cyan}%N {orange}tentou iniciar uma votação para expulsar {cyan}%s{orange}, mas não tem permissão."
+	}
+	"no_access_specific_unkick"
+	{
+		"pt_p"		"{cyan}%N {orange}tentou iniciar uma votação para remover a expulsão de {cyan}%s{orange}, mas não tem permissão."
+	}
+	"no_access"
+	{
+		"pt_p"		"Sem permissão."
+	}
+	"no_access_immunity"
+	{
+		"pt_p"		"O jogador alvo possui maior imunidade."
+	}
+	"other_vote"
+	{
+		"pt_p"		"{orange}Outra votação ainda está a decorrer!"
+	}
+	"vote_started_announce"
+	{
+		"pt_p"		"Deseja expulsar: {1} ?"
+	}
+	"vote_started_announce_unkick"
+	{
+		"pt_p"		"Deseja remover a expulsão de: {1} ?"
+	}
+	"vote_started"
+	{
+		"pt_p"		"{cyan}%N {white}iniciou uma votação para expulsar {cyan}%s{white}\n"
+	}
+	"vote_started_anonymous_initiator"
+	{
+		"pt_p"		"Foi iniciada uma votação para expulsar {cyan}%s{white}.\n"
+	}
+	"vote_started_otherteam"
+	{
+		"pt_p"		"A outra equipa iniciou uma votação para expulsar um jogador.\n"
+	}
+	"vote_started_unkick"
+	{
+		"pt_p"		"{cyan}%N {white}iniciou uma votação para remover a expulsão de: {cyan}%s"
+	}
+	"vote_started_unkick_anonymous_initiator"
+	{
+		"pt_p"		"Foi iniciada uma votação para remover a expulsão de {cyan}%s{white}.\n"
+	}
+	"vote_started_unkick_otherteam"
+	{
+		"pt_p"		"A outra equipa iniciou uma votação para remover a expulsão de: {cyan}%s"
+	}
+	"Yes"
+	{
+		"pt_p"		"Sim"
+	}
+	"No"
+	{
+		"pt_p"		"Não"
+	}
+	"too_often"
+	{
+		"pt_p"		"{orange}Não podes iniciar votações com tanta frequência!"
+	}
+	"veto"
+	{
+		"pt_p"		"{orange}A votação atual foi vetada por {cyan}%N"
+	}
+	"votepass"
+	{
+		"pt_p"		"{green}A votação atual foi aprovada por {cyan}%N"
+	}
+	"vote_failed"
+	{
+		"pt_p"		"A votação para expulsar falhou."
+	}
+	"vote_failed_otherteam"
+	{
+		"pt_p"		"A votação de expulsão da outra equipa falhou."
+	}
+	"vote_failed_unkick"
+	{
+		"pt_p"		"A votação para remover a expulsão falhou."
+	}
+	"vote_success"
+	{
+		"pt_p"		"{cyan}{1} {white}foi expulso"
+	}
+	"vote_success_otherteam"
+	{
+		"pt_p"		"A outra equipa expulsou {1} por votação"
+	}
+	"vote_success_unkick"
+	{
+		"pt_p"		"{cyan}{1} {white}- expulsão removida"
+	}
+	"kick_reason"
+	{
+		"pt_p"		"Foste expulso da sessão"
+	}
+	"kick_for"
+	{
+		"pt_p"		"Expulso por"
+	}
+	"time_left"
+	{
+		"pt_p"		"({1} min restantes)"
+	}
+	"Reason_Menu"
+	{
+		"pt_p"		"Motivo"
+	}
+	"Reason"
+	{
+		"pt_p"		"{white}Motivo:{orange}"
+	}
+	"Bad language"
+	{
+		"pt_p"		"Linguagem ofensiva"
+	}
+	"Cheater"
+	{
+		"pt_p"		"Batoteiro (Cheater)"
+	}
+	"Rusher"
+	{
+		"pt_p"		"Rusher"
+	}
+	"Friendly fire"
+	{
+		"pt_p"		"Fogo amigável"
+	}
+	"Griefing"
+	{
+		"pt_p"		"Antijogo (Griefing)"
+	}
+	"Microphone"
+	{
+		"pt_p"		"Problemas com o microfone"
+	}
+	"Microphone issues"
+	{
+		"pt_p"		"Problemas com o microfone"
+	}
+	"AFK"
+	{
+		"pt_p"		"AFK"
+	}
+	"Other"
+	{
+		"pt_p"		"Outro motivo"
+	}
+	"Reason not specified"
+	{
+		"pt_p"		"Motivo não especificado"
+	}
+	"detailed_vote_results"
+	{
+		"pt_p"		"Votação terminada. ({green}Sim{white} - {orange}Não{white} - Sem voto): {green}%d{white} - {orange}%d{white} - %d"
+	}
+	"steamid_is_banned"
+	{
+		"pt_p"		"STEAM UserID %s está banido"
+	}
+	"note_to_target_automatic_vote"
+	{
+		"pt_p"		"{green}Nota: O teu voto contra será registado automaticamente"
+	}
+	"note_to_target_manual_vote"
+	{
+		"pt_p"		"{orange}Como estás inativo, precisas de votar contra manualmente"
+	}
+	"survivor"
+	{
+		"pt_p"		"Sobrevivente"
+	}
+	"infected"
+	{
+		"pt_p"		"Infetado"
+	}
+}

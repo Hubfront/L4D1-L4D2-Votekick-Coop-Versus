@@ -10,7 +10,7 @@
 {
 	"Player To Kick"
 	{
-		"en"		"Select player to kick / un-kick:"		
+		"en"		"Select player to kick / un-kick:"
 	}
 	"not_enough_players"
 	{
@@ -61,7 +61,7 @@
 	}
 	"vote_started_otherteam"
 	{
-		"en"		"The other team team started a vote to kick a team member.\n"
+		"en"		"The other team started a vote to kick a team member.\n"
 	}
 	"vote_started_unkick"
 	{
@@ -174,7 +174,7 @@
 	"AFK"
 	{
 		"en"		"AFK"
-	}	
+	}
 	"Other"
 	{
 		"en"		"Other"

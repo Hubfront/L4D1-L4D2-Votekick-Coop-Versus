@@ -10,11 +10,10 @@
 {
 	"Player To Kick"
 	{
-		"pl"		"Wybierz gracza do wyrzucenia / odbanowania:"		
+		"pl"		"Wybierz gracza do wyrzucenia / odbanowania:"
 	}
 	"not_enough_players"
 	{
-		"#format"	"{1:i}"
 		"pl"		"{orange}Za mało graczy, aby rozpocząć głosowanie. {cyan}Wymagana minimalna liczba: {1}"
 	}
 	"not_in_game"
@@ -27,7 +26,7 @@
 	}
 	"no_access_specific_unkick"
 	{
-		"pl"		"{cyan}%N {orange}próbował rozpocząć głosowanie, aby cofnąć zakaz {cyan}%s{orange}, ale nie ma dostępu."
+		"pl"		"{cyan}%N {orange}próbował rozpocząć głosowanie, aby cofnąć zakaz dla {cyan}%s{orange}, ale nie ma dostępu."
 	}
 	"no_access"
 	{
@@ -35,25 +34,23 @@
 	}
 	"no_access_immunity"
 	{
-		"pl"		"Docelowy użytkownik ma wyższą rangę."
+		"pl"		"Docelowy gracz ma wyższy immunitet."
 	}
 	"other_vote"
 	{
-		"pl"		"{orange}Jest jeszcze jeden głos, który nie został jeszcze zakończony!"
+		"pl"		"{orange}Inne głosowanie jeszcze się nie zakończyło!"
 	}
 	"vote_started_announce"
 	{
-		"#format"	"{1:s}"
-		"pl"		"Czy chcesz wykopać: {1} ?"
+		"pl"		"Czy chcesz wyrzucić: {1} ?"
 	}
 	"vote_started_announce_unkick"
 	{
-		"#format"	"{1:s}"
-		"pl"		"Czy chcesz usunąć zakaz z: {1} ?"
+		"pl"		"Czy chcesz zdjąć blokadę z: {1} ?"
 	}
 	"vote_started"
 	{
-		"pl"		"{cyan}%N {white}started a vote to kick {cyan}%s\n"
+		"pl"		"{cyan}%N {white}rozpoczął głosowanie za wyrzuceniem {cyan}%s{white}\n"
 	}
 	"vote_started_anonymous_initiator"
 	{
@@ -61,7 +58,7 @@
 	}
 	"vote_started_otherteam"
 	{
-		"pl"		"Przeciwny zespół rozpoczął głosowanie w sprawie usunięcia członka zespołu.\n"
+		"pl"		"Przeciwna drużyna rozpoczęła głosowanie w sprawie wyrzucenia gracza.\n"
 	}
 	"vote_started_unkick"
 	{
@@ -89,11 +86,11 @@
 	}
 	"veto"
 	{
-		"pl"		"{orange}Aktualny głos zostaje zawetowany przez {cyan}%N"
+		"pl"		"{orange}Aktualne głosowanie zostało zawetowane przez {cyan}%N"
 	}
 	"votepass"
 	{
-		"pl"		"{green}Obecne głosowanie zostało zaakceptowane przez {cyan}%N"
+		"pl"		"{green}Obecne głosowanie zostało zatwierdzone przez {cyan}%N"
 	}
 	"vote_failed"
 	{
@@ -101,7 +98,7 @@
 	}
 	"vote_failed_otherteam"
 	{
-		"pl"		"Głosowanie zespołu przeciwnego w sprawie wyrzucenia nie powiodło się."
+		"pl"		"Głosowanie przeciwnej drużyny w sprawie wyrzucenia nie powiodło się."
 	}
 	"vote_failed_unkick"
 	{
@@ -109,18 +106,15 @@
 	}
 	"vote_success"
 	{
-		"#format"	"{1:s}"
 		"pl"		"{cyan}{1} {white}zostaje wyrzucony"
 	}
 	"vote_success_otherteam"
 	{
-		"#format"	"{1:s}"
-		"pl"		"Przeciwny zespół odrzucił {1} w głosowaniu"
+		"pl"		"Przeciwna drużyna wyrzuciła {1} w głosowaniu"
 	}
 	"vote_success_unkick"
 	{
-		"#format"	"{1:s}"
-		"pl"		"{cyan}{1} {white}- ban is removed"
+		"pl"		"{cyan}{1} {white}- blokada została zdjęta"
 	}
 	"kick_for"
 	{
@@ -128,12 +122,11 @@
 	}
 	"time_left"
 	{
-		"#format"	"{1:i}"
 		"pl"		"({1} min. pozostało)"
 	}
 	"detailed_vote_results"
 	{
-		"pl"		"Głosowanie zakończone.  ({green}Tak{white} - {orange}Nie{white} - Nieodpowiedziane):  {green}%d{white} - {orange}%d{white} - %d"
+		"pl"		"Głosowanie zakończone.  ({green}Tak{white} - {orange}Nie{white} - Brak głosu):  {green}%d{white} - {orange}%d{white} - %d"
 	}
 	"note_to_target_automatic_vote"
 	{
@@ -141,6 +134,6 @@
 	}
 	"note_to_target_manual_vote"
 	{
-		"pl"		"{orange}Ponieważ jesteś nieaktywny, musisz głosować przeciwko temu ręcznie"
+		"pl"		"{orange}Ponieważ jesteś nieaktywny, musisz zagłosować przeciw ręcznie"
 	}
 }
