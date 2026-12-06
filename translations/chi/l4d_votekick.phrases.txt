@@ -184,4 +184,76 @@
 	{
 		"chi"		"感染者"
 	}
+	"Team switch"
+	{
+		"chi"		"擅自更换队伍"
+	}
+	"Team killing"
+	{
+		"chi"		"蓄意击杀队友"
+	}
+	"ak_player_title"
+	{
+		"chi"		"管理员踢出 - 选择要踢出 / 解封的玩家："
+	}
+	"ak_no_targets"
+	{
+		"chi"		"{orange}当前没有可操作的玩家或生效中的封禁。"
+	}
+	"ak_duration_title"
+	{
+		"chi"		"选择封禁时长："
+	}
+	"ak_unit_day_1"
+	{
+		"chi"		"1 天"
+	}
+	"ak_unit_days"
+	{
+		"chi"		"{1} 天"
+	}
+	"ak_unit_hour_1"
+	{
+		"chi"		"1 小时"
+	}
+	"ak_unit_hours"
+	{
+		"chi"		"{1} 小时"
+	}
+	"ak_unit_min_1"
+	{
+		"chi"		"1 分钟"
+	}
+	"ak_unit_mins"
+	{
+		"chi"		"{1} 分钟"
+	}
+	"ak_unit_sec_1"
+	{
+		"chi"		"1 秒"
+	}
+	"ak_unit_secs"
+	{
+		"chi"		"{1} 秒"
+	}
+	"ak_chat_kicked"
+	{
+		"chi"		"{cyan}{1} {white}已被管理员 {cyan}{2}{white} 踢出"
+	}
+	"ak_chat_unkicked"
+	{
+		"chi"		"{cyan}{1} {white}- 封禁已由管理员 {cyan}{2}{white} 解除"
+	}
+	"ak_kick_reason"
+	{
+		"chi"		"已被管理员踢出"
+	}
+	"ak_kick_for"
+	{
+		"chi"		"已被管理员踢出，原因"
+	}
+	"ak_days_left"
+	{
+		"chi"		"（剩余 {1} 天）"
+	}
 }

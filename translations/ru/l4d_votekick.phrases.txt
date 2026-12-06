@@ -184,4 +184,76 @@
 	{
 		"ru"		"Infected"
 	}
+	"Team switch"
+	{
+		"ru"		"Смена команды"
+	}
+	"Team killing"
+	{
+		"ru"		"Убийство своих (TK)"
+	}
+	"ak_player_title"
+	{
+		"ru"		"Админ-кик — выберите игрока (кик / разбан):"
+	}
+	"ak_no_targets"
+	{
+		"ru"		"{orange}Нет доступных игроков или активных банов."
+	}
+	"ak_duration_title"
+	{
+		"ru"		"Выберите длительность бана:"
+	}
+	"ak_unit_day_1"
+	{
+		"ru"		"1 день"
+	}
+	"ak_unit_days"
+	{
+		"ru"		"{1} дн."
+	}
+	"ak_unit_hour_1"
+	{
+		"ru"		"1 час"
+	}
+	"ak_unit_hours"
+	{
+		"ru"		"{1} ч."
+	}
+	"ak_unit_min_1"
+	{
+		"ru"		"1 минута"
+	}
+	"ak_unit_mins"
+	{
+		"ru"		"{1} мин."
+	}
+	"ak_unit_sec_1"
+	{
+		"ru"		"1 секунда"
+	}
+	"ak_unit_secs"
+	{
+		"ru"		"{1} сек."
+	}
+	"ak_chat_kicked"
+	{
+		"ru"		"{cyan}{1} {white}был кикнут администратором {cyan}{2}{white}"
+	}
+	"ak_chat_unkicked"
+	{
+		"ru"		"{cyan}{1} {white}- бан снят администратором {cyan}{2}"
+	}
+	"ak_kick_reason"
+	{
+		"ru"		"Кикнут администратором"
+	}
+	"ak_kick_for"
+	{
+		"ru"		"Кикнут администратором за"
+	}
+	"ak_days_left"
+	{
+		"ru"		"(ост. {1} дн.)"
+	}
 }

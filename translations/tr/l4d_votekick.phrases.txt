@@ -200,4 +200,76 @@
 	{
 		"tr"		"Enfekte"
 	}
+	"Team switch"
+	{
+		"tr"		"Takım değiştirme"
+	}
+	"Team killing"
+	{
+		"tr"		"Takım arkadaşını öldürme (TK)"
+	}
+	"ak_player_title"
+	{
+		"tr"		"Admin Kick - Atılacak / yasağı kaldırılacak oyuncuyu seçin:"
+	}
+	"ak_no_targets"
+	{
+		"tr"		"{orange}Uygun oyuncu veya aktif yasak bulunamadı."
+	}
+	"ak_duration_title"
+	{
+		"tr"		"Yasaklama süresini seçin:"
+	}
+	"ak_unit_day_1"
+	{
+		"tr"		"1 gün"
+	}
+	"ak_unit_days"
+	{
+		"tr"		"{1} gün"
+	}
+	"ak_unit_hour_1"
+	{
+		"tr"		"1 saat"
+	}
+	"ak_unit_hours"
+	{
+		"tr"		"{1} saat"
+	}
+	"ak_unit_min_1"
+	{
+		"tr"		"1 dakika"
+	}
+	"ak_unit_mins"
+	{
+		"tr"		"{1} dakika"
+	}
+	"ak_unit_sec_1"
+	{
+		"tr"		"1 saniye"
+	}
+	"ak_unit_secs"
+	{
+		"tr"		"{1} saniye"
+	}
+	"ak_chat_kicked"
+	{
+		"tr"		"{cyan}{1}{white}, admin {cyan}{2}{white} tarafından oyundan atıldı"
+	}
+	"ak_chat_unkicked"
+	{
+		"tr"		"{cyan}{1} {white}- yasak admin {cyan}{2}{white} tarafından kaldırıldı"
+	}
+	"ak_kick_reason"
+	{
+		"tr"		"Admin tarafından atıldınız"
+	}
+	"ak_kick_for"
+	{
+		"tr"		"Admin tarafından atıldınız - Sebep"
+	}
+	"ak_days_left"
+	{
+		"tr"		"({1} gün kaldı)"
+	}
 }

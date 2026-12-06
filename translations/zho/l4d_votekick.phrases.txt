@@ -200,4 +200,76 @@
 	{
 		"zho"		"感染者"
 	}
+	"Team switch"
+	{
+		"zho"		"擅自更換隊伍"
+	}
+	"Team killing"
+	{
+		"zho"		"蓄意擊殺隊友"
+	}
+	"ak_player_title"
+	{
+		"zho"		"管理員踢出 - 選擇要踢出 / 解封的玩家："
+	}
+	"ak_no_targets"
+	{
+		"zho"		"{orange}目前沒有可操作的玩家或生效中的封鎖。"
+	}
+	"ak_duration_title"
+	{
+		"zho"		"選擇封鎖時長："
+	}
+	"ak_unit_day_1"
+	{
+		"zho"		"1 天"
+	}
+	"ak_unit_days"
+	{
+		"zho"		"{1} 天"
+	}
+	"ak_unit_hour_1"
+	{
+		"zho"		"1 小時"
+	}
+	"ak_unit_hours"
+	{
+		"zho"		"{1} 小時"
+	}
+	"ak_unit_min_1"
+	{
+		"zho"		"1 分鐘"
+	}
+	"ak_unit_mins"
+	{
+		"zho"		"{1} 分鐘"
+	}
+	"ak_unit_sec_1"
+	{
+		"zho"		"1 秒"
+	}
+	"ak_unit_secs"
+	{
+		"zho"		"{1} 秒"
+	}
+	"ak_chat_kicked"
+	{
+		"zho"		"{cyan}{1} {white}已被管理員 {cyan}{2}{white} 踢出"
+	}
+	"ak_chat_unkicked"
+	{
+		"zho"		"{cyan}{1} {white}- 封鎖已由管理員 {cyan}{2}{white} 解除"
+	}
+	"ak_kick_reason"
+	{
+		"zho"		"已被管理員踢出"
+	}
+	"ak_kick_for"
+	{
+		"zho"		"已被管理員踢出，原因"
+	}
+	"ak_days_left"
+	{
+		"zho"		"(剩餘 {1} 天)"
+	}
 }

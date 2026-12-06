@@ -136,4 +136,76 @@
 	{
 		"pl"		"{orange}Ponieważ jesteś nieaktywny, musisz zagłosować przeciw ręcznie"
 	}
+	"Team switch"
+	{
+		"pl"		"Zmiana drużyny"
+	}
+	"Team killing"
+	{
+		"pl"		"Zabijanie swoich (TK)"
+	}
+	"ak_player_title"
+	{
+		"pl"		"Admin Kick - Wybierz gracza do wyrzucenia / odbanowania:"
+	}
+	"ak_no_targets"
+	{
+		"pl"		"{orange}Nie znaleziono dostępnych graczy ani aktywnych blokad."
+	}
+	"ak_duration_title"
+	{
+		"pl"		"Wybierz czas trwania blokady:"
+	}
+	"ak_unit_day_1"
+	{
+		"pl"		"1 dzień"
+	}
+	"ak_unit_days"
+	{
+		"pl"		"{1} dni"
+	}
+	"ak_unit_hour_1"
+	{
+		"pl"		"1 godzina"
+	}
+	"ak_unit_hours"
+	{
+		"pl"		"{1} godz."
+	}
+	"ak_unit_min_1"
+	{
+		"pl"		"1 minuta"
+	}
+	"ak_unit_mins"
+	{
+		"pl"		"{1} min."
+	}
+	"ak_unit_sec_1"
+	{
+		"pl"		"1 sekunda"
+	}
+	"ak_unit_secs"
+	{
+		"pl"		"{1} sek."
+	}
+	"ak_chat_kicked"
+	{
+		"pl"		"{cyan}{1} {white}został wyrzucony przez admina {cyan}{2}{white}"
+	}
+	"ak_chat_unkicked"
+	{
+		"pl"		"{cyan}{1} {white}- blokada zdjęta przez admina {cyan}{2}"
+	}
+	"ak_kick_reason"
+	{
+		"pl"		"Wyrzucony przez admina"
+	}
+	"ak_kick_for"
+	{
+		"pl"		"Wyrzucony przez admina za"
+	}
+	"ak_days_left"
+	{
+		"pl"		"({1} dni pozostało)"
+	}
 }

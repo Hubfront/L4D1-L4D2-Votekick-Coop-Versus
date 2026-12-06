@@ -200,4 +200,76 @@
 	{
 		"pt_p"		"Infetado"
 	}
+	"Team switch"
+	{
+		"pt_p"		"Troca de equipa"
+	}
+	"Team killing"
+	{
+		"pt_p"		"Matar aliados (TK)"
+	}
+	"ak_player_title"
+	{
+		"pt_p"		"Admin Kick - Selecione o jogador para expulsar / remover banimento:"
+	}
+	"ak_no_targets"
+	{
+		"pt_p"		"{orange}Nenhum jogador elegível ou banimento ativo encontrado."
+	}
+	"ak_duration_title"
+	{
+		"pt_p"		"Selecione a duração do banimento:"
+	}
+	"ak_unit_day_1"
+	{
+		"pt_p"		"1 dia"
+	}
+	"ak_unit_days"
+	{
+		"pt_p"		"{1} dias"
+	}
+	"ak_unit_hour_1"
+	{
+		"pt_p"		"1 hora"
+	}
+	"ak_unit_hours"
+	{
+		"pt_p"		"{1} horas"
+	}
+	"ak_unit_min_1"
+	{
+		"pt_p"		"1 minuto"
+	}
+	"ak_unit_mins"
+	{
+		"pt_p"		"{1} minutos"
+	}
+	"ak_unit_sec_1"
+	{
+		"pt_p"		"1 segundo"
+	}
+	"ak_unit_secs"
+	{
+		"pt_p"		"{1} segundos"
+	}
+	"ak_chat_kicked"
+	{
+		"pt_p"		"{cyan}{1} {white}foi expulso pelo admin {cyan}{2}{white}"
+	}
+	"ak_chat_unkicked"
+	{
+		"pt_p"		"{cyan}{1} {white}- banimento removido pelo admin {cyan}{2}"
+	}
+	"ak_kick_reason"
+	{
+		"pt_p"		"Expulso pelo Admin"
+	}
+	"ak_kick_for"
+	{
+		"pt_p"		"Expulso pelo Admin por"
+	}
+	"ak_days_left"
+	{
+		"pt_p"		"({1} d restantes)"
+	}
 }

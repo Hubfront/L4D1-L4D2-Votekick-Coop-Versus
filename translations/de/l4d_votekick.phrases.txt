@@ -188,4 +188,76 @@
 	{
 		"de"		"Infected"
 	}
+	"Team switch"
+	{
+		"de"		"Teamwechsel"
+	}
+	"Team killing"
+	{
+		"de"		"Teamkilling"
+	}
+	"ak_player_title"
+	{
+		"de"		"Admin-Kick - Spieler zum Rauswerfen / Entsperren wählen:"
+	}
+	"ak_no_targets"
+	{
+		"de"		"{orange}Keine verfügbaren Spieler oder aktiven Sperren gefunden."
+	}
+	"ak_duration_title"
+	{
+		"de"		"Sperrdauer auswählen:"
+	}
+	"ak_unit_day_1"
+	{
+		"de"		"1 Tag"
+	}
+	"ak_unit_days"
+	{
+		"de"		"{1} Tage"
+	}
+	"ak_unit_hour_1"
+	{
+		"de"		"1 Stunde"
+	}
+	"ak_unit_hours"
+	{
+		"de"		"{1} Stunden"
+	}
+	"ak_unit_min_1"
+	{
+		"de"		"1 Minute"
+	}
+	"ak_unit_mins"
+	{
+		"de"		"{1} Minuten"
+	}
+	"ak_unit_sec_1"
+	{
+		"de"		"1 Sekunde"
+	}
+	"ak_unit_secs"
+	{
+		"de"		"{1} Sekunden"
+	}
+	"ak_chat_kicked"
+	{
+		"de"		"{cyan}{1} {white}wurde durch Admin {cyan}{2}{white} rausgeworfen"
+	}
+	"ak_chat_unkicked"
+	{
+		"de"		"{cyan}{1} {white}- Sperre durch Admin {cyan}{2}{white} aufgehoben"
+	}
+	"ak_kick_reason"
+	{
+		"de"		"Vom Admin rausgeworfen"
+	}
+	"ak_kick_for"
+	{
+		"de"		"Vom Admin rausgeworfen wegen"
+	}
+	"ak_days_left"
+	{
+		"de"		"({1} T. übrig)"
+	}
 }

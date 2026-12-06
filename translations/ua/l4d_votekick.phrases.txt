@@ -180,4 +180,76 @@
 	{
 		"ua"		"Infected"
 	}
+	"Team switch"
+	{
+		"ua"		"Зміна команди"
+	}
+	"Team killing"
+	{
+		"ua"		"Вбивство своїх (TK)"
+	}
+	"ak_player_title"
+	{
+		"ua"		"Адмін-кік — виберіть гравця (кік / розбан):"
+	}
+	"ak_no_targets"
+	{
+		"ua"		"{orange}Немає доступних гравців або активних блокувань."
+	}
+	"ak_duration_title"
+	{
+		"ua"		"Виберіть тривалість блокування:"
+	}
+	"ak_unit_day_1"
+	{
+		"ua"		"1 день"
+	}
+	"ak_unit_days"
+	{
+		"ua"		"{1} дн."
+	}
+	"ak_unit_hour_1"
+	{
+		"ua"		"1 година"
+	}
+	"ak_unit_hours"
+	{
+		"ua"		"{1} год."
+	}
+	"ak_unit_min_1"
+	{
+		"ua"		"1 хвилина"
+	}
+	"ak_unit_mins"
+	{
+		"ua"		"{1} хв."
+	}
+	"ak_unit_sec_1"
+	{
+		"ua"		"1 секунда"
+	}
+	"ak_unit_secs"
+	{
+		"ua"		"{1} сек."
+	}
+	"ak_chat_kicked"
+	{
+		"ua"		"{cyan}{1} {white}був виключений адміністратором {cyan}{2}{white}"
+	}
+	"ak_chat_unkicked"
+	{
+		"ua"		"{cyan}{1} {white}- блокування знято адміністратором {cyan}{2}"
+	}
+	"ak_kick_reason"
+	{
+		"ua"		"Виключено адміністратором"
+	}
+	"ak_kick_for"
+	{
+		"ua"		"Виключено адміністратором за"
+	}
+	"ak_days_left"
+	{
+		"ua"		"(зал. {1} дн.)"
+	}
 }

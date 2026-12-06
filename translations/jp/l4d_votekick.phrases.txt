@@ -200,4 +200,76 @@
 	{
 		"jp"		"感染者"
 	}
+	"Team switch"
+	{
+		"jp"		"チーム変更"
+	}
+	"Team killing"
+	{
+		"jp"		"チームキル (TK)"
+	}
+	"ak_player_title"
+	{
+		"jp"		"管理者キック - 追放 / 解除するプレイヤーを選択:"
+	}
+	"ak_no_targets"
+	{
+		"jp"		"{orange}対象のプレイヤーまたは有効なBANが見つかりません。"
+	}
+	"ak_duration_title"
+	{
+		"jp"		"追放（BAN）期間を選択:"
+	}
+	"ak_unit_day_1"
+	{
+		"jp"		"1日"
+	}
+	"ak_unit_days"
+	{
+		"jp"		"{1}日間"
+	}
+	"ak_unit_hour_1"
+	{
+		"jp"		"1時間"
+	}
+	"ak_unit_hours"
+	{
+		"jp"		"{1}時間"
+	}
+	"ak_unit_min_1"
+	{
+		"jp"		"1分"
+	}
+	"ak_unit_mins"
+	{
+		"jp"		"{1}分間"
+	}
+	"ak_unit_sec_1"
+	{
+		"jp"		"1秒"
+	}
+	"ak_unit_secs"
+	{
+		"jp"		"{1}秒間"
+	}
+	"ak_chat_kicked"
+	{
+		"jp"		"{cyan}{1} {white}は管理者 {cyan}{2}{white} によって追放されました"
+	}
+	"ak_chat_unkicked"
+	{
+		"jp"		"{cyan}{1} {white}- 管理者 {cyan}{2}{white} が追放を解除しました"
+	}
+	"ak_kick_reason"
+	{
+		"jp"		"管理者により追放されました"
+	}
+	"ak_kick_for"
+	{
+		"jp"		"管理者により追放 — 理由"
+	}
+	"ak_days_left"
+	{
+		"jp"		"(残り {1} 日)"
+	}
 }

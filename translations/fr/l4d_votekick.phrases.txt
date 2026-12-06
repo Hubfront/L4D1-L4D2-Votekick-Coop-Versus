@@ -184,4 +184,76 @@
 	{
 		"fr"		"Infected"
 	}
+	"Team switch"
+	{
+		"fr"		"Changement d'équipe"
+	}
+	"Team killing"
+	{
+		"fr"		"Tueur d'équipe (TK)"
+	}
+	"ak_player_title"
+	{
+		"fr"		"Expulsion Admin - Sélectionnez le joueur à expulser / débannir :"
+	}
+	"ak_no_targets"
+	{
+		"fr"		"{orange}Aucun joueur éligible ou bannissement actif trouvé."
+	}
+	"ak_duration_title"
+	{
+		"fr"		"Sélectionnez la durée du bannissement :"
+	}
+	"ak_unit_day_1"
+	{
+		"fr"		"1 jour"
+	}
+	"ak_unit_days"
+	{
+		"fr"		"{1} jours"
+	}
+	"ak_unit_hour_1"
+	{
+		"fr"		"1 heure"
+	}
+	"ak_unit_hours"
+	{
+		"fr"		"{1} heures"
+	}
+	"ak_unit_min_1"
+	{
+		"fr"		"1 minute"
+	}
+	"ak_unit_mins"
+	{
+		"fr"		"{1} minutes"
+	}
+	"ak_unit_sec_1"
+	{
+		"fr"		"1 seconde"
+	}
+	"ak_unit_secs"
+	{
+		"fr"		"{1} secondes"
+	}
+	"ak_chat_kicked"
+	{
+		"fr"		"{cyan}{1} {white}a été expulsé par l'admin {cyan}{2}{white}"
+	}
+	"ak_chat_unkicked"
+	{
+		"fr"		"{cyan}{1} {white}- blocage levé par l'admin {cyan}{2}"
+	}
+	"ak_kick_reason"
+	{
+		"fr"		"Expulsé par un administrateur"
+	}
+	"ak_kick_for"
+	{
+		"fr"		"Expulsé par un administrateur pour"
+	}
+	"ak_days_left"
+	{
+		"fr"		"({1} j restants)"
+	}
 }

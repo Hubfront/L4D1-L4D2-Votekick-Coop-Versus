@@ -207,4 +207,83 @@
 	{
 		"en"		"Infected"
 	}
+	"Team switch"
+	{
+		"en"		"Team switch"
+	}
+	"Team killing"
+	{
+		"en"		"Team killing"
+	}
+	"ak_player_title"
+	{
+		"en"		"Admin Kick - Select player to kick / unban:"
+	}
+	"ak_no_targets"
+	{
+		"en"		"{orange}No eligible players or active bans found."
+	}
+	"ak_duration_title"
+	{
+		"en"		"Select ban duration:"
+	}
+	"ak_unit_day_1"
+	{
+		"en"		"1 day"
+	}
+	"ak_unit_days"
+	{
+		"#format"	"{1:i}"
+		"en"		"{1} days"
+	}
+	"ak_unit_hour_1"
+	{
+		"en"		"1 hour"
+	}
+	"ak_unit_hours"
+	{
+		"#format"	"{1:i}"
+		"en"		"{1} hours"
+	}
+	"ak_unit_min_1"
+	{
+		"en"		"1 minute"
+	}
+	"ak_unit_mins"
+	{
+		"#format"	"{1:i}"
+		"en"		"{1} minutes"
+	}
+	"ak_unit_sec_1"
+	{
+		"en"		"1 second"
+	}
+	"ak_unit_secs"
+	{
+		"#format"	"{1:i}"
+		"en"		"{1} seconds"
+	}
+	"ak_chat_kicked"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"{cyan}{1} {white}was kicked by admin {cyan}{2}{white}"
+	}
+	"ak_chat_unkicked"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"{cyan}{1} {white}- ban removed by admin {cyan}{2}"
+	}
+	"ak_kick_reason"
+	{
+		"en"		"Kicked by Admin"
+	}
+	"ak_kick_for"
+	{
+		"en"		"Kicked by Admin"
+	}
+	"ak_days_left"
+	{
+		"#format"	"{1:i}"
+		"en"		"({1} d. left)"
+	}
 }
