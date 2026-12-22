@@ -1,5 +1,6 @@
-// List of ban durations selectable in the Admin Kick menu (sm_ak / !ak).
-// Invalid entries are ignored automatically; however, this file itself must be present.
+// Optional list of ban durations selectable in the Admin Kick menu (sm_ak / !ak).
+// Invalid entries are ignored automatically. If this file is missing or empty, sm_votekick_kicktime is used
+// automatically without showing a duration menu; if it contains only one entry, the menu is skipped as well.
 // Supported formats (one entry per line, analogous to votekick_ban.txt):
 //   - Duration with d/h/m units: d (day), h (hour), m (minute), e.g. 1d, 7d, 30d, 90d, 1d 12h, 2h 30m
 //   - Plain integer in minutes, e.g. 60, 1440

@@ -190,19 +190,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"pl"		"{cyan}{1} {white}został wyrzucony przez admina {cyan}{2}{white}"
+		"pl"		"{cyan}{1} {white}został wyrzucony przez konsolę"
 	}
 	"ak_chat_unkicked"
 	{
-		"pl"		"{cyan}{1} {white}- blokada zdjęta przez admina {cyan}{2}"
+		"pl"		"{cyan}{1} {white}- blokada zdjęta przez konsolę"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"pl"		"{green}{1} - blokada zdjęta"
 	}
 	"ak_kick_reason"
 	{
-		"pl"		"Wyrzucony przez admina"
+		"pl"		"Wyrzucony przez konsolę"
 	}
 	"ak_kick_for"
 	{
-		"pl"		"Wyrzucony przez admina za"
+		"pl"		"Wyrzucony przez konsolę za"
 	}
 	"ak_days_left"
 	{

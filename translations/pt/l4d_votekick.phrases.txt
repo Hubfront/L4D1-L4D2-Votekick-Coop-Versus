@@ -254,19 +254,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"pt"		"{cyan}{1} {white}foi expulso pelo admin {cyan}{2}{white}"
+		"pt"		"{cyan}{1} {white}foi expulso pelo console"
 	}
 	"ak_chat_unkicked"
 	{
-		"pt"		"{cyan}{1} {white}- banimento removido pelo admin {cyan}{2}"
+		"pt"		"{cyan}{1} {white}- banimento removido pelo console"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"pt"		"{green}{1} - banimento removido"
 	}
 	"ak_kick_reason"
 	{
-		"pt"		"Expulso pelo Admin"
+		"pt"		"Expulso pelo console"
 	}
 	"ak_kick_for"
 	{
-		"pt"		"Expulso pelo Admin por"
+		"pt"		"Expulso pelo console por"
 	}
 	"ak_days_left"
 	{

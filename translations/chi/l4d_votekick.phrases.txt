@@ -238,19 +238,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"chi"		"{cyan}{1} {white}已被管理员 {cyan}{2}{white} 踢出"
+		"chi"		"{cyan}{1} {white}已被控制台踢出"
 	}
 	"ak_chat_unkicked"
 	{
-		"chi"		"{cyan}{1} {white}- 封禁已由管理员 {cyan}{2}{white} 解除"
+		"chi"		"{cyan}{1} {white}- 封禁已由控制台解除"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"chi"		"{green}{1} - 封禁已解除"
 	}
 	"ak_kick_reason"
 	{
-		"chi"		"已被管理员踢出"
+		"chi"		"已被控制台踢出"
 	}
 	"ak_kick_for"
 	{
-		"chi"		"已被管理员踢出，原因"
+		"chi"		"已被控制台踢出，原因"
 	}
 	"ak_days_left"
 	{

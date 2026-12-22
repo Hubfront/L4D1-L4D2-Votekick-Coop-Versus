@@ -254,19 +254,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"tr"		"{cyan}{1}{white}, admin {cyan}{2}{white} tarafından oyundan atıldı"
+		"tr"		"{cyan}{1}{white}, konsol tarafından oyundan atıldı"
 	}
 	"ak_chat_unkicked"
 	{
-		"tr"		"{cyan}{1} {white}- yasak admin {cyan}{2}{white} tarafından kaldırıldı"
+		"tr"		"{cyan}{1} {white}- yasak konsol tarafından kaldırıldı"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"tr"		"{green}{1} - yasak kaldırıldı"
 	}
 	"ak_kick_reason"
 	{
-		"tr"		"Admin tarafından atıldınız"
+		"tr"		"Konsol tarafından atıldınız"
 	}
 	"ak_kick_for"
 	{
-		"tr"		"Admin tarafından atıldınız - Sebep"
+		"tr"		"Konsol tarafından atıldınız - Sebep"
 	}
 	"ak_days_left"
 	{

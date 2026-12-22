@@ -254,19 +254,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"zho"		"{cyan}{1} {white}已被管理員 {cyan}{2}{white} 踢出"
+		"zho"		"{cyan}{1} {white}已被控制台踢出"
 	}
 	"ak_chat_unkicked"
 	{
-		"zho"		"{cyan}{1} {white}- 封鎖已由管理員 {cyan}{2}{white} 解除"
+		"zho"		"{cyan}{1} {white}- 封鎖已由控制台解除"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"zho"		"{green}{1} - 封鎖已解除"
 	}
 	"ak_kick_reason"
 	{
-		"zho"		"已被管理員踢出"
+		"zho"		"已被控制台踢出"
 	}
 	"ak_kick_for"
 	{
-		"zho"		"已被管理員踢出，原因"
+		"zho"		"已被控制台踢出，原因"
 	}
 	"ak_days_left"
 	{

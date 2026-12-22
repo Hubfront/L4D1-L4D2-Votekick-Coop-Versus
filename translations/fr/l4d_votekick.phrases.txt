@@ -238,19 +238,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"fr"		"{cyan}{1} {white}a été expulsé par l'admin {cyan}{2}{white}"
+		"fr"		"{cyan}{1} {white}a été expulsé par la console"
 	}
 	"ak_chat_unkicked"
 	{
-		"fr"		"{cyan}{1} {white}- blocage levé par l'admin {cyan}{2}"
+		"fr"		"{cyan}{1} {white}- blocage levé par la console"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"fr"		"{green}{1} - blocage levé"
 	}
 	"ak_kick_reason"
 	{
-		"fr"		"Expulsé par un administrateur"
+		"fr"		"Expulsé par la console"
 	}
 	"ak_kick_for"
 	{
-		"fr"		"Expulsé par un administrateur pour"
+		"fr"		"Expulsé par la console pour"
 	}
 	"ak_days_left"
 	{

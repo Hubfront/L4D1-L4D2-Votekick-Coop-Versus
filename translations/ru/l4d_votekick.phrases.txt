@@ -238,19 +238,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"ru"		"{cyan}{1} {white}был кикнут администратором {cyan}{2}{white}"
+		"ru"		"{cyan}{1} {white}был кикнут консолью"
 	}
 	"ak_chat_unkicked"
 	{
-		"ru"		"{cyan}{1} {white}- бан снят администратором {cyan}{2}"
+		"ru"		"{cyan}{1} {white}- бан снят консолью"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"ru"		"{green}{1} - бан снят"
 	}
 	"ak_kick_reason"
 	{
-		"ru"		"Кикнут администратором"
+		"ru"		"Кикнут консолью"
 	}
 	"ak_kick_for"
 	{
-		"ru"		"Кикнут администратором за"
+		"ru"		"Кикнут консолью за"
 	}
 	"ak_days_left"
 	{

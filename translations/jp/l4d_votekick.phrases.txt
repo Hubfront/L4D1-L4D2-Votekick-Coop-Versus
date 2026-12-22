@@ -254,19 +254,23 @@
 	}
 	"ak_chat_kicked"
 	{
-		"jp"		"{cyan}{1} {white}は管理者 {cyan}{2}{white} によって追放されました"
+		"jp"		"{cyan}{1} {white}はコンソールによって追放されました"
 	}
 	"ak_chat_unkicked"
 	{
-		"jp"		"{cyan}{1} {white}- 管理者 {cyan}{2}{white} が追放を解除しました"
+		"jp"		"{cyan}{1} {white}- コンソールにより追放が解除されました"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"jp"		"{green}{1} - 追放が解除されました"
 	}
 	"ak_kick_reason"
 	{
-		"jp"		"管理者により追放されました"
+		"jp"		"コンソールにより追放されました"
 	}
 	"ak_kick_for"
 	{
-		"jp"		"管理者により追放 — 理由"
+		"jp"		"コンソールにより追放 — 理由"
 	}
 	"ak_days_left"
 	{

@@ -265,21 +265,26 @@
 	}
 	"ak_chat_kicked"
 	{
-		"#format"	"{1:s},{2:s}"
-		"en"		"{cyan}{1} {white}was kicked by admin {cyan}{2}{white}"
+		"#format"	"{1:s}"
+		"en"		"{cyan}{1} {white}was kicked by console"
 	}
 	"ak_chat_unkicked"
 	{
-		"#format"	"{1:s},{2:s}"
-		"en"		"{cyan}{1} {white}- ban removed by admin {cyan}{2}"
+		"#format"	"{1:s}"
+		"en"		"{cyan}{1} {white}- ban removed by console"
+	}
+	"ak_chat_unkicked_admin"
+	{
+		"#format"	"{1:s}"
+		"en"		"{green}{1} - ban removed"
 	}
 	"ak_kick_reason"
 	{
-		"en"		"Kicked by Admin"
+		"en"		"Kicked by console"
 	}
 	"ak_kick_for"
 	{
-		"en"		"Kicked by Admin"
+		"en"		"Kicked by console"
 	}
 	"ak_days_left"
 	{

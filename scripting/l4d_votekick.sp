@@ -1,4 +1,4 @@
-#define PLUGIN_VERSION "6.0"
+#define PLUGIN_VERSION "6.1"
 
 #pragma newdecls required
 #pragma semicolon 1
@@ -65,8 +65,8 @@ public Plugin myinfo =
 	 - data/votekick_vote_block.txt - list of users you may want to exclude from the right to start voting
 	 * (SteamId and nicknames with simple mask * are allowed).
 	 - data/votekick_reason.txt - list of kick reasons (optionally, must be supplied with appropriate translation in file: l4d_votekick.phrases.txt).
-	 - data/votekick_admin_kick_reason.txt - list of admin kick reasons for sm_ak (optionally, must be supplied with appropriate translation in file: l4d_votekick.phrases.txt).
-	 - data/votekick_admin_ban_duration.txt - list of selectable ban durations for sm_ak (supports d/h/m strings, plain minutes, or sm_votekick_kicktime; invalid entries are ignored).
+	 - data/votekick_admin_kick_reason.txt - optional list of admin kick reasons for sm_ak (falls back to data/votekick_reason.txt if missing; entries must be supplied with appropriate translation in file: l4d_votekick.phrases.txt).
+	 - data/votekick_admin_ban_duration.txt - optional list of selectable ban durations for sm_ak (supports d/h/m strings, plain minutes, or sm_votekick_kicktime; invalid entries are ignored; if missing/empty or containing only one entry, the duration menu is skipped and sm_votekick_kicktime or that entry is used).
 	 - data/votekick_ban.txt - list of users you may want to exclude from connecting. Optional. Only read/created (if not present) if cvar sm_votekick_use_banfile = 1 (default: 1).
 	 * Format: SteamId, Start (Unixtime), Minutes, Self note
 	 - data/votekick_ban_lastwrite.txt - timestamp file. Optional. Only read/created (if not present) if cvar sm_votekick_use_banfile = 1 (default: 1).
@@ -110,7 +110,7 @@ public Plugin myinfo =
 	 - copy files and folders in translations/ to addons/sourcemod/translations/
 	 - Note: only addons/sourcemod/translations/l4d_votekick.phrases.txt is mandatory, other language files are optional.
 	 - copy data/ .txt files to addons/sourcemod/data/
-	 - Note: data/votekick_admin_ban_duration.txt and data/votekick_admin_kick_reason.txt (when sm_votekick_show_admin_kick_reason = 1) must be present in addons/sourcemod/data/.
+	 - Note: data/votekick_admin_kick_reason.txt (falls back to data/votekick_reason.txt if omitted) and data/votekick_admin_ban_duration.txt (falls back to sm_votekick_kicktime if omitted) are optional.
 	 - banfile (enabled by default, sm_votekick_use_banfile = 1):
 	 * file data/votekick_ban.txt will be created with next map start/change, if it not already exists.
 	   There You can add a player's STEAM Id to exclude them from connection
@@ -334,6 +334,17 @@ public Plugin myinfo =
 	 - Added "data/votekick_admin_ban_duration.txt" for freely configurable admin ban durations.
 	 - Added new v6.0 Admin Kick translation phrases across all 13 language files (note: v6.0 requires updating translations/l4d_votekick.phrases.txt and optional language subfolders).
 
+	6.1 (22-Dec-2026)
+	 Improvements:
+	 - Admin Kick menu ("sm_ak"): Admin-kicked and banned players are now listed below regular player votekicks and sorted by the time of their kick/ban in descending order (starting with the most recent kick).
+	 - Admin Kick menu ("sm_ak"): If "data/votekick_admin_ban_duration.txt" contains only a single entry, that duration is applied directly without showing the ban duration selection menu.
+	 - Admin Kick menu ("sm_ak"): "data/votekick_admin_ban_duration.txt" is now optional; if the file is missing (logged as an info message) or if it is empty, the value of "sm_votekick_kicktime" is used without showing a ban duration selection menu.
+	 - Admin Kick menu ("sm_ak"): "data/votekick_admin_kick_reason.txt" is now optional; if the file is missing, the entries from "data/votekick_reason.txt" are used instead.
+	 - Admin Kick menu ("sm_ak"): The in-game admin kick and unban messages are now anonymized ("was kicked by console", "Kicked by console", and "ban removed by console"); admin actions continue to be logged with the admin's identity in "logs/vote_kick.log".
+	 - Admin Kick menu ("sm_ak"): Removing a ban whose creation time is older than "sm_votekick_kicktime" no longer prints a public chat announcement to all players; instead, only the admin lifting the ban receives a confirmation message in green (still logged in "logs/vote_kick.log").
+	 Translations:
+	 - Updated Admin Kick chat and disconnect phrases ("ak_chat_kicked", "ak_chat_unkicked", "ak_kick_reason", "ak_kick_for") to use anonymized console wording and added "ak_chat_unkicked_admin" across all 13 language files (note: v6.1 requires updating translations/l4d_votekick.phrases.txt and optional language subfolders).
+
 	Please note: for completeness, the following changelog has been copied from Dragokas' plugin "[L4D] Votekick (no black screen)", version 3.5.
 
 	"Plugin is initially based on the work of D1maxa.
@@ -476,6 +487,13 @@ enum struct AdminKickSession
 	char targetIP[AK_IP_LEN];
 	char targetCountry[AK_COUNTRY_LEN];
 	char reason[AK_REASON_LEN];
+}
+
+enum struct AdminUnbanEntry
+{
+	int timestamp;
+	char steam[AK_STEAM_LEN];
+	char menuItem[128];
 }
 
 char g_sCharKicked[] = "☓";
@@ -781,18 +799,24 @@ void LoadReasonList()
 	}
 }
 
-// Loads admin kick reasons from data/votekick_admin_kick_reason.txt when sm_votekick_show_admin_kick_reason is enabled and validates their translations
+// Loads admin kick reasons from data/votekick_admin_kick_reason.txt (falling back to data/votekick_reason.txt if missing) when sm_votekick_show_admin_kick_reason is enabled
 void LoadAdminReasonList()
 {
 	static int ft_admin_reason = -2;
+	static bool bUsingFallback = false;
 	if( !g_bCvarShowAdminKickReason )
 		return;
 
 	int ft = GetFileTime(g_sPathAdminReason, FileTime_LastChange);
-	if( ft != ft_admin_reason )
+	bool bFallback = (ft == -1);
+	if( bFallback )
+		ft = GetFileTime(g_sPathVoteReason, FileTime_LastChange);
+
+	if( ft != ft_admin_reason || bFallback != bUsingFallback )
 	{
 		ft_admin_reason = ft;
-		ReadFileToArrayList(g_sPathAdminReason, g_hArrayAdminReason, true, true);
+		bUsingFallback = bFallback;
+		ReadFileToArrayList(bFallback ? g_sPathVoteReason : g_sPathAdminReason, g_hArrayAdminReason, true, true);
 
 		char sReason[32];
 		for( int i = 0; i < g_hArrayAdminReason.Length; i++ )
@@ -847,24 +871,31 @@ bool BanDurationToMinutes(const char[] sDuration, int &iMinutes)
 	return (iMinutes > 0);
 }
 
-// Loads user-configurable admin ban durations from data/votekick_admin_ban_duration.txt (fails if file is missing; ignores invalid entries)
+// Loads optional admin ban durations from data/votekick_admin_ban_duration.txt (logs an info message and falls back to sm_votekick_kicktime if missing; ignores invalid entries)
 void LoadAdminBanDurationList()
 {
 	static int ft_admin_ban_durations = -2;
 	int ft = GetFileTime(g_sPathAdminBanDurations, FileTime_LastChange);
-	if( ft != -1 && ft == ft_admin_ban_durations )
+	if( ft == ft_admin_ban_durations )
 		return;
+
+	g_hArrayAdminBanDurations.Clear();
+	ft_admin_ban_durations = ft;
+
+	if( ft == -1 )
+	{
+		LogMessage("Optional file \"%s\" not found. Falling back to sm_votekick_kicktime.", g_sPathAdminBanDurations);
+		return;
+	}
 
 	File hFile = OpenFile(g_sPathAdminBanDurations, "r");
 	if( hFile == null )
 	{
-		SetFailState("Failed to open file: \"%s\". Check your installation!", g_sPathAdminBanDurations);
+		LogError("Failed to open file: \"%s\". Falling back to sm_votekick_kicktime.", g_sPathAdminBanDurations);
 		return;
 	}
 
-	g_hArrayAdminBanDurations.Clear();
 	char sLine[128];
-
 	while( !hFile.EndOfFile() && hFile.ReadLine(sLine, sizeof(sLine)) )
 	{
 		int commentPos = StrContains(sLine, "//");
@@ -886,8 +917,6 @@ void LoadAdminBanDurationList()
 		}
 	}
 	delete hFile;
-
-	ft_admin_ban_durations = ft;
 }
 
 public void OnMapStart()
@@ -1450,13 +1479,13 @@ public Action Command_AdminKick(int admin, int args)
 	return Plugin_Handled;
 }
 
-// Builds the sm_ak target menu listing all connected human players (regardless of team/gamemode) and active kicks/bans
+// Builds the sm_ak target menu: active players -> unsorted votekicks -> admin kicks/bans sorted newest first
 void CreateAdminKickMenu(int admin)
 {
 	Menu menu = new Menu(Menu_AdminKick_Player, MENU_ACTIONS_DEFAULT);
 	char name[MAX_NAME_LENGTH];
 	char uid[12];
-	char menuItem[96];
+	char menuItem[128];
 	char ip[32];
 	char code[4];
 	char sTimeTag[32];
@@ -1490,7 +1519,9 @@ void CreateAdminKickMenu(int admin)
 		}
 	}
 
-	// 2. Add active in-memory kicks (both admin kicks and player votekicks) for 1-click admin unban
+	// 2. Add active player votekicks unsorted, and collect in-memory admin kicks for sorting
+	ArrayList hAdminBans = new ArrayList(sizeof(AdminUnbanEntry));
+	AdminUnbanEntry unbanEntry;
 	char sSteam[64];
 	KickRecord kickRecrd;
 	int now = GetTime();
@@ -1513,12 +1544,22 @@ void CreateAdminKickMenu(int admin)
 
 			FormatRemainingMenuTag(admin, iRemaining, sTimeTag, sizeof(sTimeTag));
 			FormatEx(menuItem, sizeof(menuItem), "%s %s %s", g_sCharKicked, kickRecrd.name, sTimeTag);
-			menu.AddItem(sSteam, menuItem);
+			if( !kickRecrd.isAdminKick )
+			{
+				menu.AddItem(sSteam, menuItem);
+			}
+			else
+			{
+				unbanEntry.timestamp = kickRecrd.timestamp;
+				strcopy(unbanEntry.steam, sizeof(unbanEntry.steam), sSteam);
+				strcopy(unbanEntry.menuItem, sizeof(unbanEntry.menuItem), menuItem);
+				hAdminBans.PushArray(unbanEntry, sizeof(AdminUnbanEntry));
+			}
 		}
 		delete hKickSnap;
 	}
 
-	// 3. Add active file-based bans (when sm_votekick_use_banfile == 1), avoiding duplicates with g_hMapKicks
+	// 3. Collect active file-based bans (when sm_votekick_use_banfile == 1), avoiding duplicates with g_hMapKicks
 	if( g_bCvarUseBanfile && g_hMapBans != null )
 	{
 		BanRecord banRecrd;
@@ -1544,16 +1585,25 @@ void CreateAdminKickMenu(int admin)
 					continue;
 
 				FormatRemainingMenuTag(admin, iRemaining, sTimeTag, sizeof(sTimeTag));
-				if( banRecrd.selfNote[0] != '\0' )
-					FormatEx(menuItem, sizeof(menuItem), "%s %s %s", g_sCharKicked, banRecrd.selfNote, sTimeTag);
-				else
-					FormatEx(menuItem, sizeof(menuItem), "%s %s %s", g_sCharKicked, sSteam, sTimeTag);
-
-				menu.AddItem(sSteam, menuItem);
+				unbanEntry.timestamp = banRecrd.startTime;
+				strcopy(unbanEntry.steam, sizeof(unbanEntry.steam), sSteam);
+				FormatEx(unbanEntry.menuItem, sizeof(unbanEntry.menuItem), "%s %s %s", g_sCharKicked, (banRecrd.selfNote[0] != '\0') ? banRecrd.selfNote : sSteam, sTimeTag);
+				hAdminBans.PushArray(unbanEntry, sizeof(AdminUnbanEntry));
 			}
 			delete hBanSnap;
 		}
 	}
+
+	// 4. Sort admin kicks/bans descending by kick timestamp (most recent first) and append below votekicks
+	if( hAdminBans.Length > 1 )
+		SortADTArrayCustom(hAdminBans, SortAdminUnbanDesc);
+
+	for( int i = 0; i < hAdminBans.Length; i++ )
+	{
+		hAdminBans.GetArray(i, unbanEntry, sizeof(AdminUnbanEntry));
+		menu.AddItem(unbanEntry.steam, unbanEntry.menuItem);
+	}
+	delete hAdminBans;
 
 	if( menu.ItemCount == 0 )
 	{
@@ -1565,6 +1615,16 @@ void CreateAdminKickMenu(int admin)
 	menu.SetTitle("%T", "ak_player_title", admin);
 	if( !menu.Display(admin, MENU_TIME_FOREVER) )
 		delete menu;
+}
+
+public int SortAdminUnbanDesc(int index1, int index2, Handle array, Handle hndl)
+{
+	AdminUnbanEntry e1, e2;
+	view_as<ArrayList>(array).GetArray(index1, e1, sizeof(AdminUnbanEntry));
+	view_as<ArrayList>(array).GetArray(index2, e2, sizeof(AdminUnbanEntry));
+	if( e1.timestamp > e2.timestamp )
+		return -1;
+	return (e1.timestamp < e2.timestamp) ? 1 : 0;
 }
 
 public int Menu_AdminKick_Player(Menu menu, MenuAction action, int admin, int item)
@@ -1626,7 +1686,7 @@ public int Menu_AdminKick_Player(Menu menu, MenuAction action, int admin, int it
 	return 0;
 }
 
-// Displays the optional sm_ak kick reason menu populated from data/votekick_admin_kick_reason.txt
+// Displays the optional sm_ak kick reason menu populated from data/votekick_admin_kick_reason.txt (or data/votekick_reason.txt if missing)
 void ShowAdminReasonMenu(int admin)
 {
 	Menu menu = new Menu(Menu_AdminKick_Reason, MENU_ACTIONS_DEFAULT);
@@ -1710,17 +1770,12 @@ void FormatAdminBanDurationLabel(int client, int iSeconds, char[] sBuffer, int m
 	AppendDurationPart(client, iSecs, "ak_unit_sec_1", "ak_unit_secs", sBuffer, maxlen);
 }
 
-// Displays the sm_ak ban duration menu populated from data/votekick_admin_ban_duration.txt (deduplicating identical durations)
+// Displays the sm_ak ban duration menu populated from data/votekick_admin_ban_duration.txt (skipping the menu if missing, empty, or <= 1 unique entry)
 void ShowAdminBanDurationMenu(int admin)
 {
 	LoadAdminBanDurationList();
 
-	Menu menu = new Menu(Menu_AdminKick_BanDuration, MENU_ACTIONS_DEFAULT);
-	menu.ExitBackButton = true;
-
 	ArrayList hAddedSecs = new ArrayList();
-	char sSec[16], sDisplay[64];
-
 	for( int i = 0; i < g_hArrayAdminBanDurations.Length; i++ )
 	{
 		int iRaw = g_hArrayAdminBanDurations.Get(i);
@@ -1733,20 +1788,29 @@ void ShowAdminBanDurationMenu(int admin)
 			continue;
 
 		hAddedSecs.Push(iSec);
+	}
+
+	// Skip the duration selection menu if votekick_admin_ban_duration.txt is missing/empty (use sm_votekick_kicktime) or contains only 1 entry
+	if( hAddedSecs.Length <= 1 )
+	{
+		g_AdminKick[admin].duration = (hAddedSecs.Length == 1) ? hAddedSecs.Get(0) : g_iCvarKickTime;
+		delete hAddedSecs;
+		ExecuteAdminKick(admin);
+		return;
+	}
+
+	Menu menu = new Menu(Menu_AdminKick_BanDuration, MENU_ACTIONS_DEFAULT);
+	menu.ExitBackButton = true;
+
+	char sSec[16], sDisplay[64];
+	for( int i = 0; i < hAddedSecs.Length; i++ )
+	{
+		int iSec = hAddedSecs.Get(i);
 		IntToString(iSec, sSec, sizeof(sSec));
 		FormatAdminBanDurationLabel(admin, iSec, sDisplay, sizeof(sDisplay));
 		menu.AddItem(sSec, sDisplay);
 	}
 	delete hAddedSecs;
-
-	// Fallback to sm_votekick_kicktime if all lines in votekick_admin_ban_duration.txt were empty or ignored as invalid
-	if( menu.ItemCount == 0 )
-	{
-		delete menu;
-		g_AdminKick[admin].duration = g_iCvarKickTime;
-		ExecuteAdminKick(admin);
-		return;
-	}
 
 	menu.SetTitle("%T", "ak_duration_title", admin);
 	if( !menu.Display(admin, MENU_TIME_FOREVER) )
@@ -1793,18 +1857,15 @@ void ExecuteAdminKick(int admin)
 	if( g_AdminKick[admin].targetName[0] == '\0' )
 		return;
 
-	char sAdminName[MAX_NAME_LENGTH];
-	GetClientName(admin, sAdminName, sizeof(sAdminName));
-
 	bool bAdmKickReason = (g_bCvarShowAdminKickReason && g_AdminKick[admin].reason[0] != '\0');
 	int iDuration = (g_AdminKick[admin].duration > 0) ? g_AdminKick[admin].duration : g_iCvarKickTime;
 	int now = GetTime();
 
-	// 1. Announce kick to all players on the server (admin name is always shown, with optional reason)
+	// 1. Announce kick to all players on the server (anonymized as console, with optional reason)
 	if( bAdmKickReason )
-		CPrintToChatAll("%t. %t %t", "ak_chat_kicked", g_AdminKick[admin].targetName, sAdminName, "Reason", g_AdminKick[admin].reason);
+		CPrintToChatAll("%t. %t %t", "ak_chat_kicked", g_AdminKick[admin].targetName, "Reason", g_AdminKick[admin].reason);
 	else
-		CPrintToChatAll("%t", "ak_chat_kicked", g_AdminKick[admin].targetName, sAdminName);
+		CPrintToChatAll("%t", "ak_chat_kicked", g_AdminKick[admin].targetName);
 
 	// 2. Store temporary ban in memory, and also save to votekick_ban.txt when sm_votekick_use_banfile is enabled (otherwise kept in memory only)
 	bool bWrittenToBanfile = false;
@@ -1891,7 +1952,7 @@ void ExecuteAdminKick(int admin)
 	ResetAdminKickSession(admin);
 }
 
-// Removes an active kick/ban from memory and/or votekick_ban.txt, announces the unban, and logs the action
+// Removes an active kick/ban from memory and/or votekick_ban.txt, announces the unban (publicly within sm_votekick_kicktime, otherwise privately in green to the admin), and logs the action
 void ExecuteAdminUnKick(int admin, const char[] sSteam)
 {
 	KickRecord kickRecrd;
@@ -1907,10 +1968,12 @@ void ExecuteAdminUnKick(int admin, const char[] sSteam)
 
 	char sRemovedName[64];
 	sRemovedName[0] = '\0';
+	int iBanCreatedTime = 0;
 
 	if( bFoundKick )
 	{
 		strcopy(sRemovedName, sizeof(sRemovedName), kickRecrd.name);
+		iBanCreatedTime = kickRecrd.timestamp;
 		g_hMapKicks.Remove(sMatchedKickKey);
 	}
 
@@ -1918,6 +1981,8 @@ void ExecuteAdminUnKick(int admin, const char[] sSteam)
 	{
 		if( sRemovedName[0] == '\0' && banRecrd.selfNote[0] != '\0' )
 			strcopy(sRemovedName, sizeof(sRemovedName), banRecrd.selfNote);
+		if( !bFoundKick || banRecrd.startTime > iBanCreatedTime )
+			iBanCreatedTime = banRecrd.startTime;
 		g_hMapBans.Remove(sMatchedBanKey);
 		SaveBanList(true, sMatchedBanKey);
 	}
@@ -1925,9 +1990,10 @@ void ExecuteAdminUnKick(int admin, const char[] sSteam)
 	if( sRemovedName[0] == '\0' )
 		strcopy(sRemovedName, sizeof(sRemovedName), sSteam);
 
-	char sAdminName[MAX_NAME_LENGTH];
-	GetClientName(admin, sAdminName, sizeof(sAdminName));
-	CPrintToChatAll("%t", "ak_chat_unkicked", sRemovedName, sAdminName);
+	if( (GetTime() - iBanCreatedTime) <= g_iCvarKickTime )
+		CPrintToChatAll("%t", "ak_chat_unkicked", sRemovedName);
+	else if( admin > 0 && IsClientInGame(admin) )
+		CPrintToChat(admin, "%t", "ak_chat_unkicked_admin", sRemovedName);
 
 	if( g_bCvarLog )
 	{
@@ -2763,7 +2829,7 @@ public Action TimerKickClient(Handle timer, any hPack)
 			if( sReasonEng[0] != '\0' )
 				KickClient(iTarget, "%t: %t", "ak_kick_for", sReasonEng);
 			else
-				KickClient(iTarget, "%t", "ak_kick_reason"); // Kicked by Admin
+				KickClient(iTarget, "%t", "ak_kick_reason"); // Kicked by console
 		}
 		else
 		{
@@ -2901,7 +2967,7 @@ public void OnClientAuthorized(int client, const char[] auth)
 					FormatDuration(iRemaining, sDuration, sizeof(sDuration));
 					LogToFileEx(g_sLog, "[DENY] %N | %s cannot join because kicked by admin. Time left = %s.", client, sSteam, sDuration);
 				}
-				KickClient(client, "%t", "ak_kick_reason"); // Kicked by Admin
+				KickClient(client, "%t", "ak_kick_reason"); // Kicked by console
 			}
 			else
 			{

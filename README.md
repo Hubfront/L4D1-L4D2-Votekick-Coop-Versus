@@ -1,4 +1,4 @@
-# [L4D1 & L4D2] Votekick (Co-op & Versus) – v6.0
+# [L4D1 & L4D2] Votekick (Co-op & Versus) – v6.1
 
 ## Description
 
@@ -9,11 +9,11 @@ My motivation for the fork is mainly: fixing bugs, closing exploits, and continu
 ## Features
 
 - **Direct Admin Kick & Temporary Ban Menu (`sm_ak` / `!ak` / `!sm_ak` – *New in v6.0*):**
-  - All connected human players **regardless of game mode or team** (Survivors, Infected, Spectators) are selectable for admin kick (gated by `sm_votekick_vetoflag`, default: `d` = Ban). Banned players can be selected in the same menu to remove their ban (at the bottom of the list).
-  - Optional reason selection menu loaded from `data/votekick_admin_kick_reason.txt` (`Team switch`, `AFK`, `Team killing`, `Griefing`, `Bad language`), controlled via `sm_votekick_show_admin_kick_reason`.
-  - User-configurable ban duration menu loaded from `data/votekick_admin_ban_duration.txt` (default entries: `sm_votekick_kicktime`, `1d`, `7d`, `30d`, `90d`; supports `d`/`h`/`m` strings analogous to `votekick_ban.txt`, plain minutes, and `sm_votekick_kicktime`; invalid entries are ignored automatically while a missing file triggers a plugin error).
+  - All connected human players **regardless of game mode or team** (Survivors, Infected, Spectators) are selectable for admin kick (gated by `sm_votekick_vetoflag`, default: `d` = Ban). Below active players and regular votekicks, admin-kicked/banned players are listed sorted by kick time (most recent first) to remove their ban.
+  - Optional reason selection menu loaded from `data/votekick_admin_kick_reason.txt` (`Team switch`, `AFK`, `Team killing`, `Griefing`, `Bad language`; falls back to `data/votekick_reason.txt` if missing), controlled via `sm_votekick_show_admin_kick_reason`.
+  - Optional user-configurable ban duration menu loaded from `data/votekick_admin_ban_duration.txt` (default entries: `sm_votekick_kicktime`, `1d`, `7d`, `30d`, `90d`; supports `d`/`h`/`m` strings analogous to `votekick_ban.txt`, plain minutes, and `sm_votekick_kicktime`; invalid entries are ignored automatically). If the file contains only one entry or is missing/empty, the duration selection menu is skipped and that single duration or `sm_votekick_kicktime` is applied directly.
   - If `sm_votekick_use_banfile` is enabled (`1`, default), the temporary ban is automatically saved to the file `data/votekick_ban.txt`; otherwise, it remains only in the system memory and is lost when the plugin is reloaded.
-  - Announces to all players that the target was kicked by Admin `<Name>` (with optional reason) and notifies the kicked player (`"Kicked by Admin"`, with optional reason).
+  - Announces to all players anonymously that the target `"was kicked by console"` (with optional reason; unbans of bans created within `sm_votekick_kicktime` announce `"ban removed by console"` to all players, whereas older unbans only show a green confirmation message to the unbanning admin) and notifies the kicked player (`"Kicked by console"`, with optional reason), while logging the executing admin in `logs/vote_kick.log`.
   - Protects admin bans from being lifted by regular players in `!vk`, while allowing admins (via `sm_votekick_vetoflag`) to lift active kicks and bans in `!ak`.
 - **Opposing Team Information Control (Versus):** Control how much information the opposing team receives about a kick vote via `sm_votekick_otherteam_info_level` (`0` = Everything, `1` = Little, `2` = Somewhat more).
 - **Anonymous Initiator Option:** Optionally hide the name of the player who initiated a player kick vote across all game modes (`sm_votekick_initiator_anonymous`).
@@ -37,10 +37,10 @@ My motivation for the fork is mainly: fixing bugs, closing exploits, and continu
   - Supports Steam2 IDs (`STEAM_1:0:12345678`), exact nicknames, and `*` wildcard masks (e.g. `Player*`, `*Tag*`). Lines starting with `//` and blank lines are ignored.
 - **Vote kick reasons:** `addons/sourcemod/data/votekick_reason.txt`
   - One translation phrase key per line for player votekicks (`sm_votekick_show_kick_reason 1`).
-- **Admin kick reasons:** `addons/sourcemod/data/votekick_admin_kick_reason.txt` *(required when `sm_votekick_show_admin_kick_reason = 1`; must have matching translations in `l4d_votekick.phrases.txt`)*
+- **Admin kick reasons (optional):** `addons/sourcemod/data/votekick_admin_kick_reason.txt` *(falls back to `data/votekick_reason.txt` if omitted; entries must have matching translations in `l4d_votekick.phrases.txt`)*
   - One translation phrase key per line for `sm_ak` admin kicks (`sm_votekick_show_admin_kick_reason 1`). Default entries: `Team switch`, `AFK`, `Team killing`, `Griefing`, `Bad language`.
-- **Admin ban durations:** `addons/sourcemod/data/votekick_admin_ban_duration.txt` *(required file; invalid entries are ignored automatically)*
-  - One ban duration per line for `sm_ak` using the same duration syntax as `votekick_ban.txt` (defaults: `sm_votekick_kicktime`, `1d`, `7d`, `30d`, `90d`; supports `d`/`h`/`m` strings such as `1d 12h` or `2h 30m`, plain minutes like `60`, and `sm_votekick_kicktime`). Duplicate resolved durations are skipped automatically.
+- **Admin ban durations (optional):** `addons/sourcemod/data/votekick_admin_ban_duration.txt` *(invalid entries are ignored automatically; if omitted/empty, `sm_votekick_kicktime` is used without a duration menu)*
+  - One ban duration per line for `sm_ak` using the same duration syntax as `votekick_ban.txt` (defaults: `sm_votekick_kicktime`, `1d`, `7d`, `30d`, `90d`; supports `d`/`h`/`m` strings such as `1d 12h` or `2h 30m`, plain minutes like `60`, and `sm_votekick_kicktime`). Duplicate resolved durations are skipped automatically; if only a single entry remains, the duration selection menu is skipped.
 - **Temporary ban list (optional):** `addons/sourcemod/data/votekick_ban.txt` *(created automatically when `sm_votekick_use_banfile` is set to `1`, enabled by default)*
   - Format: `SteamID, Start (Unix timestamp or empty for current file time), Duration (minutes or d/h/m string such as 3d, 1d 12h, 1h 90m), Self note`
   - Timestamp helper file: `addons/sourcemod/data/votekick_ban_lastwrite.txt`
@@ -108,8 +108,8 @@ Auto-generated config file: `cfg/sourcemod/sm_votekick.cfg`
 ## Installation & Upgrade Notes
 
 1. Compile `scripting/l4d_votekick.sp` (or copy `l4d_votekick.smx`) to `addons/sourcemod/plugins/`.
-2. **Mandatory for v6.0:** Copy `translations/l4d_votekick.phrases.txt` and any desired language subfolders (`chi`, `de`, `es`, `fr`, `jp`, `pl`, `pt`, `pt_p`, `ru`, `tr`, `ua`, `zho`) to `addons/sourcemod/translations/`.
-3. Copy `data/votekick_reason.txt`, `data/votekick_admin_kick_reason.txt`, `data/votekick_admin_ban_duration.txt`, and `data/votekick_vote_block.txt` to `addons/sourcemod/data/`.
+2. **Mandatory for v6.1:** Copy `translations/l4d_votekick.phrases.txt` and any desired language subfolders (`chi`, `de`, `es`, `fr`, `jp`, `pl`, `pt`, `pt_p`, `ru`, `tr`, `ua`, `zho`) to `addons/sourcemod/translations/`.
+3. Copy `data/votekick_reason.txt`, `data/votekick_vote_block.txt`, and optionally `data/votekick_admin_kick_reason.txt` *(falls back to `data/votekick_reason.txt` if omitted)* and `data/votekick_admin_ban_duration.txt` *(falls back to `sm_votekick_kicktime` if omitted)* to `addons/sourcemod/data/`.
 4. *(Optional)* Update an existing `cfg/sourcemod/sm_votekick.cfg` (note: `sm_votekick_show_admin_kick_reason` was added and `sm_votekick_use_banfile` now defaults to `"1"`) or let SourceMod regenerate it.
 5. *(Optional)* File-based temporary bans are now enabled by default (`sm_votekick_use_banfile "1"`), creating `data/votekick_ban.txt` and `data/votekick_ban_lastwrite.txt` automatically on map start. Set `sm_votekick_use_banfile "0"` in `cfg/sourcemod/sm_votekick.cfg` to store bans in memory only.
 
