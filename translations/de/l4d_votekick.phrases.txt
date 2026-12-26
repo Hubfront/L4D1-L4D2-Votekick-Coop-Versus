@@ -244,9 +244,17 @@
 	{
 		"de"		"{cyan}{1} {white}wurde durch Konsole rausgeworfen"
 	}
+	"ak_chat_kicked_named"
+	{
+		"de"		"{cyan}{1} {white}wurde durch Admin {cyan}{2}{white} rausgeworfen"
+	}
 	"ak_chat_unkicked"
 	{
 		"de"		"{cyan}{1} {white}- Sperre durch Konsole aufgehoben"
+	}
+	"ak_chat_unkicked_named"
+	{
+		"de"		"{cyan}{1} {white}- Sperre durch Admin {cyan}{2}{white} aufgehoben"
 	}
 	"ak_chat_unkicked_admin"
 	{
@@ -256,9 +264,17 @@
 	{
 		"de"		"Durch Konsole rausgeworfen"
 	}
+	"ak_kick_reason_named"
+	{
+		"de"		"Vom Admin rausgeworfen"
+	}
 	"ak_kick_for"
 	{
 		"de"		"Durch Konsole rausgeworfen wegen"
+	}
+	"ak_kick_for_named"
+	{
+		"de"		"Vom Admin rausgeworfen wegen"
 	}
 	"ak_days_left"
 	{

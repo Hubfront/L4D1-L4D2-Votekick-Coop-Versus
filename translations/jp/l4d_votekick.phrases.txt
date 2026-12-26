@@ -256,9 +256,17 @@
 	{
 		"jp"		"{cyan}{1} {white}はコンソールによって追放されました"
 	}
+	"ak_chat_kicked_named"
+	{
+		"jp"		"{cyan}{1} {white}は管理者 {cyan}{2}{white} によって追放されました"
+	}
 	"ak_chat_unkicked"
 	{
 		"jp"		"{cyan}{1} {white}- コンソールにより追放が解除されました"
+	}
+	"ak_chat_unkicked_named"
+	{
+		"jp"		"{cyan}{1} {white}- 管理者 {cyan}{2}{white} が追放を解除しました"
 	}
 	"ak_chat_unkicked_admin"
 	{
@@ -268,9 +276,17 @@
 	{
 		"jp"		"コンソールにより追放されました"
 	}
+	"ak_kick_reason_named"
+	{
+		"jp"		"管理者により追放されました"
+	}
 	"ak_kick_for"
 	{
 		"jp"		"コンソールにより追放 — 理由"
+	}
+	"ak_kick_for_named"
+	{
+		"jp"		"管理者により追放 — 理由"
 	}
 	"ak_days_left"
 	{

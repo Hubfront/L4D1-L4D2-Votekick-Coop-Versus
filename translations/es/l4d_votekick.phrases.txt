@@ -240,9 +240,17 @@
 	{
 		"es"		"{cyan}{1} {white}fue expulsado por la consola"
 	}
+	"ak_chat_kicked_named"
+	{
+		"es"		"{cyan}{1} {white}fue expulsado por el administrador {cyan}{2}{white}"
+	}
 	"ak_chat_unkicked"
 	{
 		"es"		"{cyan}{1} {white}- bloqueo levantado por la consola"
+	}
+	"ak_chat_unkicked_named"
+	{
+		"es"		"{cyan}{1} {white}- bloqueo levantado por el administrador {cyan}{2}"
 	}
 	"ak_chat_unkicked_admin"
 	{
@@ -252,9 +260,17 @@
 	{
 		"es"		"Expulsado por la consola"
 	}
+	"ak_kick_reason_named"
+	{
+		"es"		"Expulsado por un administrador"
+	}
 	"ak_kick_for"
 	{
 		"es"		"Expulsado por la consola por"
+	}
+	"ak_kick_for_named"
+	{
+		"es"		"Expulsado por un administrador por"
 	}
 	"ak_days_left"
 	{

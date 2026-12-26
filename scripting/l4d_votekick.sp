@@ -1,4 +1,4 @@
-#define PLUGIN_VERSION "6.1"
+#define PLUGIN_VERSION "6.2"
 
 #pragma newdecls required
 #pragma semicolon 1
@@ -39,7 +39,7 @@ public Plugin myinfo =
 	 
 	Features:
 
-	 - *New* direct admin kick & temporary ban menu (sm_ak): kick/ban any player for a selectable duration (saved to banfile when sm_votekick_use_banfile = 1, otherwise kept in memory only) or lift active bans
+	 - *New* direct admin kick & temporary ban menu (sm_ak): kick/ban any player for a selectable duration (saved to banfile when sm_votekick_use_banfile = 1, otherwise kept in memory only) or lift active bans (anonymized as console by default, configurable via sm_votekick_admin_anonymous)
 	 - ability to keep the vote initiator anonymous (all game modes) and to control the amount of vote information shown to the opposing team (Versus)
 	 - full support for both game modes: Co-op and Versus (L4D1 & L4D2)
 	 - prevents a serious vote kick exploit in the official L4D1 kick vote: A kick from a successful vote has no effect if the kicked player leaves the game shortly before the vote ends. Some players exploit this to disrupt other players' gameplay.
@@ -345,6 +345,15 @@ public Plugin myinfo =
 	 Translations:
 	 - Updated Admin Kick chat and disconnect phrases ("ak_chat_kicked", "ak_chat_unkicked", "ak_kick_reason", "ak_kick_for") to use anonymized console wording and added "ak_chat_unkicked_admin" across all 13 language files (note: v6.1 requires updating translations/l4d_votekick.phrases.txt and optional language subfolders).
 
+	6.2 (26-Dec-2026)
+	 New ConVar:
+	 - Added ConVar "sm_votekick_admin_anonymous" (default: "1") - Should admin kick and unban messages remain anonymous (as console)? (1 - Yes / 0 - No):
+	   * When set to "1" (default; corresponds to the behavior of v6.1), in-game admin kick, disconnect, and unban messages remain anonymized as console ("was kicked by console", "Kicked by console", and "ban removed by console").
+	   * When set to "0" (corresponds to the behavior of v6.0), in-game messages display the executing admin's name and admin attribution ("was kicked by admin <Name>", "Kicked by Admin", and "ban removed by admin <Name>").
+	   * In both modes, lifting a ban whose creation time is older than "sm_votekick_kicktime" sends only a green confirmation message to the unbanning admin, and "logs/vote_kick.log" continues to record the executing admin's identity.
+	 Translations:
+	 - Added non-anonymous Admin Kick chat and disconnect phrases ("ak_chat_kicked_named", "ak_chat_unkicked_named", "ak_kick_reason_named", "ak_kick_for_named") across all 13 language files alongside the anonymous v6.1 phrases (note: v6.2 requires updating translations/l4d_votekick.phrases.txt and optional language subfolders).
+
 	Please note: for completeness, the following changelog has been copied from Dragokas' plugin "[L4D] Votekick (no black screen)", version 3.5.
 
 	"Plugin is initially based on the work of D1maxa.
@@ -528,11 +537,11 @@ bool g_bTargetAutoNoVote, g_bTargetManualVote, g_bVoteNoButtonPressed;
 ConVar g_hCvarDelay, g_hCvarKickTime, g_hCvarAnnounceDelay, g_hCvarTimeout, g_hCvarLog, g_hMinPlayers, g_hCvarAccessFlag, g_hCvarVetoFlag;
 ConVar g_hCvarGameMode, g_hCvarVoteKickAllowed, g_hCvarShowKickReason, g_hCvarShowBots, g_hCvarShowSelf, g_hCvarShowVoteDetails, g_hMinPlayersVersus;
 ConVar g_hCvarUseBanfile, g_hCvarUseBanfileLog, g_hCvarVersusInactiveTime, g_hCvarInitiatorAnonymous, g_hCvarOtherTeamInfoLevel;
-ConVar g_hCvarShowAdminKickReason;
+ConVar g_hCvarShowAdminKickReason, g_hCvarAdminAnonymous;
 
 float g_fCvarAnnounceDelay;
 int g_iCvarKickTime, g_iCvarDelay, g_iCvarTimeout, g_iMinPlayers, g_iCvarAccessFlag, g_iCvarVetoFlag, g_iMinPlayersVersus, g_iCvarVersusInactiveTime, g_iCvarVsOtherTeamInfoLevel;
-bool g_bCvarLog, g_bCvarShowKickReason, g_bCvarShowAdminKickReason, g_bCvarShowBots, g_bCvarShowSelf, g_bCvarShowVoteDetails, g_bCvarUseBanfile, g_bCvarUseBanfileLog, g_bCvarInitiatorAnonymous;
+bool g_bCvarLog, g_bCvarShowKickReason, g_bCvarShowAdminKickReason, g_bCvarShowBots, g_bCvarShowSelf, g_bCvarShowVoteDetails, g_bCvarUseBanfile, g_bCvarUseBanfileLog, g_bCvarInitiatorAnonymous, g_bCvarAdminAnonymous;
 
 public void OnPluginStart()
 {
@@ -558,6 +567,7 @@ public void OnPluginStart()
 	g_hCvarInitiatorAnonymous = CreateConVar(	"sm_votekick_initiator_anonymous",	"1",	"Should the initiator of the kickvote remain anonymous? (1 - Yes / 0 - No)", CVAR_FLAGS);
 	g_hCvarOtherTeamInfoLevel = CreateConVar(	"sm_votekick_otherteam_info_level",	"1",	"Amount of information provided to the other team (Versus) (0 - Everything / 1 - Little / 2 - Somewhat more)", CVAR_FLAGS);
 	g_hCvarShowAdminKickReason = CreateConVar(	"sm_votekick_show_admin_kick_reason","1",	"Allow to select reason for kick by admin? (1 - Yes / 0 - No)", CVAR_FLAGS);
+	g_hCvarAdminAnonymous = CreateConVar(		"sm_votekick_admin_anonymous",		"1",	"Should admin kick and unban messages remain anonymous (as console)? (1 - Yes / 0 - No)", CVAR_FLAGS);
 
 	AutoExecConfig(true, "sm_votekick");
 
@@ -632,6 +642,7 @@ public void OnPluginStart()
 	g_hCvarInitiatorAnonymous.AddChangeHook(OnCvarChanged);
 	g_hCvarOtherTeamInfoLevel.AddChangeHook(OnCvarChanged);
 	g_hCvarShowAdminKickReason.AddChangeHook(OnCvarChanged);
+	g_hCvarAdminAnonymous.AddChangeHook(OnCvarChanged);
 
 	GetCvars();
 }
@@ -693,6 +704,7 @@ void GetCvars()
 	g_bCvarUseBanfileLog = g_hCvarUseBanfileLog.BoolValue;
 	g_iCvarVersusInactiveTime = g_hCvarVersusInactiveTime.IntValue;
 	g_bCvarInitiatorAnonymous = g_hCvarInitiatorAnonymous.BoolValue;
+	g_bCvarAdminAnonymous = g_hCvarAdminAnonymous.BoolValue;
 	g_iCvarVsOtherTeamInfoLevel = g_hCvarOtherTeamInfoLevel.IntValue;
 
 	char sReq[32];
@@ -1861,11 +1873,27 @@ void ExecuteAdminKick(int admin)
 	int iDuration = (g_AdminKick[admin].duration > 0) ? g_AdminKick[admin].duration : g_iCvarKickTime;
 	int now = GetTime();
 
-	// 1. Announce kick to all players on the server (anonymized as console, with optional reason)
-	if( bAdmKickReason )
-		CPrintToChatAll("%t. %t %t", "ak_chat_kicked", g_AdminKick[admin].targetName, "Reason", g_AdminKick[admin].reason);
+	bool bAdminAnon = (g_bCvarAdminAnonymous || !TranslationPhraseExists("ak_chat_kicked_named"));
+
+	// 1. Announce kick to all players on the server (anonymized as console by default, or showing admin name when sm_votekick_admin_anonymous = 0)
+	if( bAdminAnon )
+	{
+		if( bAdmKickReason )
+			CPrintToChatAll("%t. %t %t", "ak_chat_kicked", g_AdminKick[admin].targetName, "Reason", g_AdminKick[admin].reason);
+		else
+			CPrintToChatAll("%t", "ak_chat_kicked", g_AdminKick[admin].targetName);
+	}
 	else
-		CPrintToChatAll("%t", "ak_chat_kicked", g_AdminKick[admin].targetName);
+	{
+		char sAdminName[MAX_NAME_LENGTH];
+		if( !GetClientName(admin, sAdminName, sizeof(sAdminName)) )
+			strcopy(sAdminName, sizeof(sAdminName), "Admin");
+
+		if( bAdmKickReason )
+			CPrintToChatAll("%t. %t %t", "ak_chat_kicked_named", g_AdminKick[admin].targetName, sAdminName, "Reason", g_AdminKick[admin].reason);
+		else
+			CPrintToChatAll("%t", "ak_chat_kicked_named", g_AdminKick[admin].targetName, sAdminName);
+	}
 
 	// 2. Store temporary ban in memory, and also save to votekick_ban.txt when sm_votekick_use_banfile is enabled (otherwise kept in memory only)
 	bool bWrittenToBanfile = false;
@@ -1925,7 +1953,7 @@ void ExecuteAdminKick(int admin)
 	{
 		DataPack pack = new DataPack();
 		pack.WriteCell(g_AdminKick[admin].targetUserId);
-		pack.WriteCell(1); // 1 = Admin Kick
+		pack.WriteCell(bAdminAnon ? 1 : 2); // 1 = Anonymous Admin Kick, 2 = Named Admin Kick
 		pack.WriteString(bAdmKickReason ? g_AdminKick[admin].reason : "");
 		CreateTimer(0.5, TimerKickClient, pack, TIMER_FLAG_NO_MAPCHANGE | TIMER_DATA_HNDL_CLOSE);
 	}
@@ -1991,9 +2019,24 @@ void ExecuteAdminUnKick(int admin, const char[] sSteam)
 		strcopy(sRemovedName, sizeof(sRemovedName), sSteam);
 
 	if( (GetTime() - iBanCreatedTime) <= g_iCvarKickTime )
-		CPrintToChatAll("%t", "ak_chat_unkicked", sRemovedName);
+	{
+		if( g_bCvarAdminAnonymous || !TranslationPhraseExists("ak_chat_unkicked_named") )
+		{
+			CPrintToChatAll("%t", "ak_chat_unkicked", sRemovedName);
+		}
+		else
+		{
+			char sAdminName[MAX_NAME_LENGTH];
+			if( admin <= 0 || !IsClientInGame(admin) || !GetClientName(admin, sAdminName, sizeof(sAdminName)) )
+				strcopy(sAdminName, sizeof(sAdminName), "Admin");
+
+			CPrintToChatAll("%t", "ak_chat_unkicked_named", sRemovedName, sAdminName);
+		}
+	}
 	else if( admin > 0 && IsClientInGame(admin) )
+	{
 		CPrintToChat(admin, "%t", "ak_chat_unkicked_admin", sRemovedName);
+	}
 
 	if( g_bCvarLog )
 	{
@@ -2817,14 +2860,21 @@ public Action TimerKickClient(Handle timer, any hPack)
 	DataPack pack = view_as<DataPack>(hPack);
 	pack.Reset();
 	int userId = pack.ReadCell();
-	bool bIsAdminKick = (pack.ReadCell() != 0);
+	int iKickType = pack.ReadCell(); // 0 = Regular Vote Kick, 1 = Anonymous Admin Kick, 2 = Named Admin Kick
 	char sReasonEng[32];
 	pack.ReadString(sReasonEng, sizeof(sReasonEng));
 
 	int iTarget = (userId > 0) ? GetClientOfUserId(userId) : 0;
 	if( iTarget > 0 && IsClientInGame(iTarget) )
 	{
-		if( bIsAdminKick )
+		if( iKickType == 2 && TranslationPhraseExists("ak_kick_reason_named") && TranslationPhraseExists("ak_kick_for_named") )
+		{
+			if( sReasonEng[0] != '\0' )
+				KickClient(iTarget, "%t: %t", "ak_kick_for_named", sReasonEng);
+			else
+				KickClient(iTarget, "%t", "ak_kick_reason_named"); // Kicked by Admin
+		}
+		else if( iKickType != 0 )
 		{
 			if( sReasonEng[0] != '\0' )
 				KickClient(iTarget, "%t: %t", "ak_kick_for", sReasonEng);
@@ -2967,7 +3017,10 @@ public void OnClientAuthorized(int client, const char[] auth)
 					FormatDuration(iRemaining, sDuration, sizeof(sDuration));
 					LogToFileEx(g_sLog, "[DENY] %N | %s cannot join because kicked by admin. Time left = %s.", client, sSteam, sDuration);
 				}
-				KickClient(client, "%t", "ak_kick_reason"); // Kicked by console
+				if( !g_bCvarAdminAnonymous && TranslationPhraseExists("ak_kick_reason_named") )
+					KickClient(client, "%t", "ak_kick_reason_named"); // Kicked by Admin
+				else
+					KickClient(client, "%t", "ak_kick_reason"); // Kicked by console
 			}
 			else
 			{

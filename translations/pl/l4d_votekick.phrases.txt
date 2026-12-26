@@ -192,9 +192,17 @@
 	{
 		"pl"		"{cyan}{1} {white}został wyrzucony przez konsolę"
 	}
+	"ak_chat_kicked_named"
+	{
+		"pl"		"{cyan}{1} {white}został wyrzucony przez admina {cyan}{2}{white}"
+	}
 	"ak_chat_unkicked"
 	{
 		"pl"		"{cyan}{1} {white}- blokada zdjęta przez konsolę"
+	}
+	"ak_chat_unkicked_named"
+	{
+		"pl"		"{cyan}{1} {white}- blokada zdjęta przez admina {cyan}{2}"
 	}
 	"ak_chat_unkicked_admin"
 	{
@@ -204,9 +212,17 @@
 	{
 		"pl"		"Wyrzucony przez konsolę"
 	}
+	"ak_kick_reason_named"
+	{
+		"pl"		"Wyrzucony przez admina"
+	}
 	"ak_kick_for"
 	{
 		"pl"		"Wyrzucony przez konsolę za"
+	}
+	"ak_kick_for_named"
+	{
+		"pl"		"Wyrzucony przez admina za"
 	}
 	"ak_days_left"
 	{

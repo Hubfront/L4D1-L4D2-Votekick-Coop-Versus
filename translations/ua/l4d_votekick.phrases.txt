@@ -236,9 +236,17 @@
 	{
 		"ua"		"{cyan}{1} {white}був виключений консоллю"
 	}
+	"ak_chat_kicked_named"
+	{
+		"ua"		"{cyan}{1} {white}був виключений адміністратором {cyan}{2}{white}"
+	}
 	"ak_chat_unkicked"
 	{
 		"ua"		"{cyan}{1} {white}- блокування знято консоллю"
+	}
+	"ak_chat_unkicked_named"
+	{
+		"ua"		"{cyan}{1} {white}- блокування знято адміністратором {cyan}{2}"
 	}
 	"ak_chat_unkicked_admin"
 	{
@@ -248,9 +256,17 @@
 	{
 		"ua"		"Виключено консоллю"
 	}
+	"ak_kick_reason_named"
+	{
+		"ua"		"Виключено адміністратором"
+	}
 	"ak_kick_for"
 	{
 		"ua"		"Виключено консоллю за"
+	}
+	"ak_kick_for_named"
+	{
+		"ua"		"Виключено адміністратором за"
 	}
 	"ak_days_left"
 	{
